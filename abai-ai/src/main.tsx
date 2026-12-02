@@ -1,13 +1,13 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter, HashRouter } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter } from 'react-router-dom';
 import App from './App';
 import { ToastProvider } from './context/ToastContext';
 import { AuthProvider } from './context/AuthContext';
 import './index.css';
 
-// Статикалық (серверсіз) нұсқада hash-маршрутизация қолданылады
-const Router = import.meta.env.VITE_STATIC ? HashRouter : BrowserRouter;
+// Статикалық (бір файлдық) нұсқада URL өзгертілмейді — маршрут жадта сақталады
+const Router = import.meta.env.VITE_STATIC ? MemoryRouter : BrowserRouter;
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

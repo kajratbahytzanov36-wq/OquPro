@@ -5,6 +5,7 @@ import { PortraitHead } from './PortraitHead';
 import { GLBHead } from './GLBHead';
 import { avatarState, detectDefaultModel, subscribeAvatar } from './avatarStore';
 import { onSpeakingChange } from '../../lib/speech';
+import portrait from '../../lib/portrait';
 
 /** Суреттегідей алтын ұшқындар (embers) */
 function Embers({ count = 70 }: { count?: number }) {
@@ -69,7 +70,7 @@ export function AbaiAvatar({ listening = false, className = '', embers = true }:
   useEffect(() => onSpeakingChange(setSpeaking), []);
 
   const fallbackImg = (
-    <img src={`${import.meta.env.BASE_URL}abai-portrait.jpg`} alt="Абай Құнанбайұлы" className="h-full w-full object-cover" />
+    <img src={portrait} alt="Абай Құнанбайұлы" className="h-full w-full object-cover" />
   );
 
   return (

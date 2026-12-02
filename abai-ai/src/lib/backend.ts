@@ -7,6 +7,7 @@
 import { supabase } from './supabase';
 import type { Assignment, ClassRoom, Essay, Profile, Result, Role, TestDef } from './types';
 import { classCode, now, sha256, uid } from './util';
+import { local } from './storage';
 
 export interface SignUpInput { email: string; password: string; name: string; role: Role; grade: number | null }
 
@@ -53,7 +54,7 @@ const K = {
 
 function read<T>(key: string, def: T): T {
   try {
-    const v = localStorage.getItem(key);
+    const v = local.getItem(key);
     return v ? (JSON.parse(v) as T) : def;
   } catch {
     return def;
@@ -61,7 +62,7 @@ function read<T>(key: string, def: T): T {
 }
 function write(key: string, value: unknown) {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    local.setItem(key, JSON.stringify(value));
   } catch (e) {
     console.warn('localStorage write failed', e);
   }
@@ -99,7 +100,7 @@ class LocalBackend implements Backend {
     return strip(u);
   }
   async signOut() {
-    localStorage.removeItem(K.session);
+    local.removeItem(K.session);
   }
   async updateProfile(id: string, patch: Partial<Profile>) {
     const users = read<LocalUser[]>(K.users, []);

@@ -2,11 +2,12 @@ import { useMemo, useRef } from 'react';
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { lipSync } from '../../lib/speech';
+import portrait from '../../lib/portrait';
 
 /**
  * Тіркелген Абай суретінен жасалған 2.5D/3D бас (placeholder).
  * Шейдер: жақтың төмен түсуі (ерін синхроны), көздің жыпылықтауы, беттің көлемді иілуі.
- * Координаталар public/abai-portrait.jpg (600×675) бойынша өлшенген.
+ * Координаталар src/assets/abai-portrait.jpg (600×675) бойынша өлшенген.
  */
 const vertex = /* glsl */ `
   varying vec2 vUv;
@@ -69,7 +70,7 @@ const fragment = /* glsl */ `
 `;
 
 export function PortraitHead({ listening = false }: { listening?: boolean }) {
-  const tex = useLoader(THREE.TextureLoader, `${import.meta.env.BASE_URL}abai-portrait.jpg`);
+  const tex = useLoader(THREE.TextureLoader, portrait);
   tex.colorSpace = THREE.SRGBColorSpace;
   const group = useRef<THREE.Group>(null);
   // Контейнерді толық жабу (object-fit: cover), бет жоғарғы бөлікте қалады

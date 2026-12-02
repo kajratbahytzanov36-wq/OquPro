@@ -3,6 +3,7 @@ import { db, type SignUpInput } from '../lib/backend';
 import type { Profile } from '../lib/types';
 import { ACHIEVEMENTS, loadStats, saveStats, type Stats } from '../lib/achievements';
 import { useToast } from './ToastContext';
+import { local } from '../lib/storage';
 
 interface AuthCtx {
   user: Profile | null;
@@ -27,7 +28,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const userRef = useRef<Profile | null>(null);
   userRef.current = user;
-  const [guestGrade, setGuestGradeState] = useState<number>(() => Number(localStorage.getItem('abai:guest-grade')) || 7);
+  const [guestGrade, setGuestGradeState] = useState<number>(() => Number(local.getItem('abai:guest-grade')) || 7);
 
   useEffect(() => {
     db.getSession().then((p) => {
@@ -84,7 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const setGuestGrade = (g: number) => {
     setGuestGradeState(g);
-    localStorage.setItem('abai:guest-grade', String(g));
+    local.setItem('abai:guest-grade', String(g));
   };
 
   const grade = user?.grade ?? guestGrade;

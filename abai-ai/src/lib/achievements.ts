@@ -1,3 +1,4 @@
+import { local } from './storage';
 export interface Stats {
   chats: number;
   tests: number;
@@ -67,12 +68,12 @@ export function levelFromPoints(points: number) {
 const statsKey = (userId: string) => `abai:stats:${userId}`;
 export function loadStats(userId: string): Stats {
   try {
-    const raw = localStorage.getItem(statsKey(userId));
+    const raw = local.getItem(statsKey(userId));
     return raw ? { ...emptyStats(), ...JSON.parse(raw) } : emptyStats();
   } catch {
     return emptyStats();
   }
 }
 export function saveStats(userId: string, s: Stats) {
-  try { localStorage.setItem(statsKey(userId), JSON.stringify(s)); } catch { /* noop */ }
+  try { local.setItem(statsKey(userId), JSON.stringify(s)); } catch { /* noop */ }
 }

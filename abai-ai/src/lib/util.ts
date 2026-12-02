@@ -1,5 +1,5 @@
 export const uid = () =>
-  (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`);
+  (typeof globalThis.crypto?.randomUUID === "function" ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`);
 
 export const now = () => new Date().toISOString();
 
@@ -35,6 +35,12 @@ export function shuffle<T>(arr: T[]): T[] {
 }
 
 export async function sha256(text: string) {
+  if (!globalThis.crypto?.subtle) {
+    // Қауіпсіз контекст жоқ ортаға арналған қарапайым резервтік хэш (демо режим)
+    let h1 = 0x811c9dc5, h2 = 0x01000193;
+    for (let i = 0; i < text.length; i++) { h1 = Math.imul(h1 ^ text.charCodeAt(i), 16777619); h2 = Math.imul(h2 + text.charCodeAt(i), 2246822519); }
+    return (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16);
+  }
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
 }

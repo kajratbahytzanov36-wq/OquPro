@@ -10,6 +10,8 @@ import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { GradePicker, Modal } from '../components/ui';
 import type { Quote } from '../lib/types';
+import portrait from '../lib/portrait';
+import { session } from '../lib/storage';
 
 interface Msg { role: 'user' | 'assistant'; content: string; quotes?: Quote[]; follow?: string; source?: string }
 
@@ -26,7 +28,7 @@ export default function Chat() {
   const toast = useToast();
   const [params] = useSearchParams();
   const [msgs, setMsgs] = useState<Msg[]>(() => {
-    try { return JSON.parse(sessionStorage.getItem(STORE_KEY) || '[]'); } catch { return []; }
+    try { return JSON.parse(session.getItem(STORE_KEY) || '[]'); } catch { return []; }
   });
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -43,7 +45,7 @@ export default function Chat() {
   useEffect(() => { health().then(setStatus); }, []);
   useEffect(() => onSpeakingChange(setSpeaking), []);
   useEffect(() => subscribeAvatar(() => setModelName(avatarState.modelName)), []);
-  useEffect(() => { sessionStorage.setItem(STORE_KEY, JSON.stringify(msgs.slice(-40))); endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [msgs, busy]);
+  useEffect(() => { session.setItem(STORE_KEY, JSON.stringify(msgs.slice(-40))); endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [msgs, busy]);
   useEffect(() => () => { stopSpeaking(); rec.current?.stop(); }, []);
 
   const changeGrade = (g: number) => (user ? updateProfile({ grade: g }) : setGuestGrade(g));
@@ -144,7 +146,7 @@ export default function Chat() {
                   <div className="max-w-[85%] rounded-2xl rounded-br-md bg-gold-grad px-4 py-2.5 text-navy-900">{m.content}</div>
                 ) : (
                   <div className="flex max-w-[95%] gap-2.5 sm:max-w-[88%]">
-                    <img src={`${import.meta.env.BASE_URL}abai-portrait.jpg`} alt="" className="mt-1 h-9 w-9 shrink-0 rounded-full border border-gold/40 object-cover object-[50%_20%]" />
+                    <img src={portrait} alt="" className="mt-1 h-9 w-9 shrink-0 rounded-full border border-gold/40 object-cover object-[50%_20%]" />
                     <div className="space-y-3">
                       <div className="rounded-2xl rounded-tl-md border border-white/10 bg-navy-600/50 px-4 py-3">
                         <div className="mb-1.5 flex items-center gap-2 text-[11px] uppercase tracking-wider text-ivory/45">

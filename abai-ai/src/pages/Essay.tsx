@@ -5,18 +5,19 @@ import { essayTopics } from '../data/creative';
 import { FeedbackView } from '../components/FeedbackView';
 import { useWorkSubmit } from '../hooks/useWorkSubmit';
 import { useAuth } from '../context/AuthContext';
+import { local } from '../lib/storage';
 
 const DRAFT = 'abai:essay-draft';
 
 export default function Essay() {
   const { grade } = useAuth();
   const topics = essayTopics.filter((t) => grade >= t.grade[0] && grade <= t.grade[1]);
-  const [title, setTitle] = useState(() => localStorage.getItem(`${DRAFT}:title`) || topics[0]?.title || essayTopics[0].title);
-  const [text, setText] = useState(() => localStorage.getItem(DRAFT) || '');
+  const [title, setTitle] = useState(() => local.getItem(`${DRAFT}:title`) || topics[0]?.title || essayTopics[0].title);
+  const [text, setText] = useState(() => local.getItem(DRAFT) || '');
   const { submit, busy, feedback } = useWorkSubmit('essay');
 
   useEffect(() => {
-    const t = setTimeout(() => { localStorage.setItem(DRAFT, text); localStorage.setItem(`${DRAFT}:title`, title); }, 400);
+    const t = setTimeout(() => { local.setItem(DRAFT, text); local.setItem(`${DRAFT}:title`, title); }, 400);
     return () => clearTimeout(t);
   }, [text, title]);
 
