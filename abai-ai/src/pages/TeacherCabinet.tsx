@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Presentation, Users, Plus, Trash2, Copy, UserPlus, ClipboardList, FilePlus2, BarChart3, Download, Pencil, Star, TrendingUp, ClipboardCheck } from 'lucide-react';
-import { PageHeader, Tabs, LoginRequired, Empty, Modal, StatCard } from '../components/ui';
+import { PageHeader, Tabs, LoginRequired, Empty, Modal, StatCard, ConfirmButton } from '../components/ui';
 import { BarChart } from '../components/BarChart';
 import { TestBuilder } from '../components/TestBuilder';
 import { useAuth } from '../context/AuthContext';
@@ -101,7 +101,7 @@ export default function TeacherCabinet() {
                     <button onClick={() => { navigator.clipboard?.writeText(c.code); toast({ kind: 'info', title: 'Код көшірілді', text: c.code }); }} className="flex items-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-3 py-2 font-mono text-lg font-bold tracking-[0.25em] text-gold">
                       {c.code} <Copy className="h-4 w-4" />
                     </button>
-                    <button onClick={async () => { if (confirm(`«${c.name}» сыныбын жою керек пе?`)) { await db.deleteClass(c.id); load(); } }} className="btn-danger !px-3"><Trash2 className="h-4 w-4" /></button>
+                    <ConfirmButton onConfirm={async () => { await db.deleteClass(c.id); load(); }} className="btn-danger !px-3" confirmLabel="Жою?"><Trash2 className="h-4 w-4" /></ConfirmButton>
                   </div>
                 </div>
                 <div className="mt-4 flex gap-2">
@@ -175,7 +175,7 @@ export default function TeacherCabinet() {
                     <div className="mt-3 flex flex-wrap gap-2">
                       <button onClick={() => setEditing(t)} className="btn-ghost !py-1.5 text-xs"><Pencil className="h-3.5 w-3.5" /> Өңдеу</button>
                       <Link to={`/test/${t.id}`} className="btn-ghost !py-1.5 text-xs">Ашу</Link>
-                      <button onClick={async () => { if (confirm('Тестті жою керек пе?')) { await db.deleteCustomTest(t.id); load(); } }} className="btn-danger !py-1.5 text-xs"><Trash2 className="h-3.5 w-3.5" /></button>
+                      <ConfirmButton onConfirm={async () => { await db.deleteCustomTest(t.id); load(); }} className="btn-danger !py-1.5 text-xs" confirmLabel="Жою?"><Trash2 className="h-3.5 w-3.5" /></ConfirmButton>
                     </div>
                   </div>
                 ))}
@@ -266,7 +266,6 @@ function Stats({ classes, students, results, assignments, classId, setClassId }:
       <div className="flex flex-wrap items-center gap-3">
         <select className="input max-w-xs" value={cls.id} onChange={(e) => setClassId(e.target.value)}>{classes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
         <button onClick={exportCSV} className="btn-gold"><Download className="h-4 w-4" /> Есепті жүктеу (CSV / Excel)</button>
-        <button onClick={() => window.print()} className="btn-ghost">Басып шығару / PDF</button>
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard icon={TrendingUp} label="Орташа балл" value={`${classAvg}%`} />

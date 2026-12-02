@@ -69,7 +69,7 @@ export function AbaiAvatar({ listening = false, className = '', embers = true }:
   useEffect(() => onSpeakingChange(setSpeaking), []);
 
   const fallbackImg = (
-    <img src="/abai-portrait.jpg" alt="Абай Құнанбайұлы" className="h-full w-full object-cover" />
+    <img src={`${import.meta.env.BASE_URL}abai-portrait.jpg`} alt="Абай Құнанбайұлы" className="h-full w-full object-cover" />
   );
 
   return (

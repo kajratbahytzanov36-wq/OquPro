@@ -21,7 +21,8 @@ function setSpeaking(v: boolean) {
 
 let serverTts: boolean | null = null;
 // Сервердегі TTS бапталғанын алдын ала тексеру
-if (typeof window !== 'undefined') {
+if (import.meta.env.VITE_STATIC) serverTts = false;
+else if (typeof window !== 'undefined') {
   fetch('/api/health').then((r) => r.json()).then((h) => { serverTts = Boolean(h.tts); }).catch(() => { serverTts = false; });
 }
 let audioEl: HTMLAudioElement | null = null;

@@ -15,7 +15,7 @@ export default function Biography() {
       <div className="container-x grid gap-8 py-10 lg:grid-cols-[360px_1fr]">
         <aside className="space-y-4">
           <div className="card overflow-hidden">
-            <img src="/abai-portrait.jpg" alt="Абай Құнанбайұлы" className="aspect-[8/9] w-full object-cover" />
+            <img src={`${import.meta.env.BASE_URL}abai-portrait.jpg`} alt="Абай Құнанбайұлы" className="aspect-[8/9] w-full object-cover" />
             <div className="p-5">
               <p className="font-serif text-xl font-semibold">Абай Құнанбайұлы</p>
               <dl className="mt-3 space-y-2 text-sm">

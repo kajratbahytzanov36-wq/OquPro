@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
@@ -156,5 +156,20 @@ export function StatCard({ icon: Icon, label, value, hint }: { icon: LucideIcon;
         {hint && <p className="text-xs text-ivory/45">{hint}</p>}
       </div>
     </div>
+  );
+}
+
+/** Екі қадамды растау батырмасы (браузердің confirm() терезесінсіз) */
+export function ConfirmButton({ onConfirm, children, className = 'btn-danger', confirmLabel = 'Растау?' }: { onConfirm: () => void; children: ReactNode; className?: string; confirmLabel?: string }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const t = setTimeout(() => setArmed(false), 3000);
+    return () => clearTimeout(t);
+  }, [armed]);
+  return (
+    <button onClick={() => (armed ? (setArmed(false), onConfirm()) : setArmed(true))} className={className}>
+      {armed ? confirmLabel : children}
+    </button>
   );
 }

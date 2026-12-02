@@ -69,7 +69,7 @@ const fragment = /* glsl */ `
 `;
 
 export function PortraitHead({ listening = false }: { listening?: boolean }) {
-  const tex = useLoader(THREE.TextureLoader, '/abai-portrait.jpg');
+  const tex = useLoader(THREE.TextureLoader, `${import.meta.env.BASE_URL}abai-portrait.jpg`);
   tex.colorSpace = THREE.SRGBColorSpace;
   const group = useRef<THREE.Group>(null);
   // Контейнерді толық жабу (object-fit: cover), бет жоғарғы бөлікте қалады

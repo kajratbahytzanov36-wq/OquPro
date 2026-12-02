@@ -22,7 +22,7 @@ export function setModelFile(file: File | null) {
 
 /** public/models/abai.glb бар болса — автоматты қосу */
 export async function detectDefaultModel() {
-  if (avatarState.checked) return;
+  if (avatarState.checked || import.meta.env.VITE_STATIC) return;
   avatarState.checked = true;
   try {
     const res = await fetch('/models/abai.glb', { method: 'HEAD' });

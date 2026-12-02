@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import type { Answer, TestDef } from '../../lib/types';
 import { gradeLabel, gradeTest } from '../../lib/grading';
 import { QuestionView } from './QuestionView';
-import { Progress } from '../ui';
+import { Progress, ConfirmButton } from '../ui';
 import { fmtDuration } from '../../lib/util';
 import { db } from '../../lib/backend';
 import { useAuth } from '../../context/AuthContext';
@@ -124,8 +124,10 @@ export function TestRunner({ test, assignmentId = null, onFinish, compact, previ
         </div>
         {i < test.questions.length - 1 ? (
           <button onClick={() => setI(i + 1)} className="btn-gold">Келесі <ArrowRight className="h-4 w-4" /></button>
-        ) : (
-          <button onClick={() => { if (answered < test.questions.length && !confirm('Барлық сұраққа жауап берілген жоқ. Аяқтайсыз ба?')) return; finish(); }} className="btn-gold"><Flag className="h-4 w-4" /> Аяқтау</button>
+        ) : answered < test.questions.length ? (
+            <ConfirmButton className="btn-gold" confirmLabel={`${test.questions.length - answered} сұрақ бос. Аяқтау?`} onConfirm={finish}><Flag className="h-4 w-4" /> Аяқтау</ConfirmButton>
+          ) : (
+            <button onClick={finish} className="btn-gold"><Flag className="h-4 w-4" /> Аяқтау</button>
         )}
       </div>
     </div>

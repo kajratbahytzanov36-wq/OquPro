@@ -94,7 +94,7 @@ export default function Chat() {
           <AbaiAvatar listening={listening} className="h-full w-full" />
           <div className="absolute left-3 top-3 flex items-center gap-2">
             <span className={`chip ${status?.ai ? '' : '!border-white/15 !bg-white/5 !text-ivory/70'}`}>
-              <Bot className="h-3 w-3" /> {status === null ? 'Тексерілуде…' : status.ai ? 'AI режимі' : status.ok ? 'Офлайн білім қоры' : 'Сервер өшірулі'}
+              <Bot className="h-3 w-3" /> {status === null ? 'Тексерілуде…' : status.ai ? 'AI режимі' : 'Офлайн білім қоры'}
             </span>
           </div>
           <button onClick={() => setModelOpen(true)} className="absolute right-3 top-3 rounded-lg border border-white/10 bg-navy-900/70 p-2 text-ivory/80 backdrop-blur hover:text-gold" title="3D модель">
@@ -144,7 +144,7 @@ export default function Chat() {
                   <div className="max-w-[85%] rounded-2xl rounded-br-md bg-gold-grad px-4 py-2.5 text-navy-900">{m.content}</div>
                 ) : (
                   <div className="flex max-w-[95%] gap-2.5 sm:max-w-[88%]">
-                    <img src="/abai-portrait.jpg" alt="" className="mt-1 h-9 w-9 shrink-0 rounded-full border border-gold/40 object-cover object-[50%_20%]" />
+                    <img src={`${import.meta.env.BASE_URL}abai-portrait.jpg`} alt="" className="mt-1 h-9 w-9 shrink-0 rounded-full border border-gold/40 object-cover object-[50%_20%]" />
                     <div className="space-y-3">
                       <div className="rounded-2xl rounded-tl-md border border-white/10 bg-navy-600/50 px-4 py-3">
                         <div className="mb-1.5 flex items-center gap-2 text-[11px] uppercase tracking-wider text-ivory/45">
