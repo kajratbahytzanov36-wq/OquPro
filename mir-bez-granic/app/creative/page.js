@@ -15,6 +15,7 @@ export default function Creative() {
   const [idea, setIdea] = useState("");
   const [msg, setMsg] = useState("");
   const [ch, setCh] = useState(challenges[0]);
+  const [del, setDel] = useState(null);
   useEffect(() => { const c = cv.current.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, W, H); setCh(challenges[Math.floor(Math.random() * challenges.length)]); }, []);
   const pos = e => { const r = cv.current.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
   const snap = () => { const c = cv.current.getContext("2d"); hist.current.push(c.getImageData(0, 0, W, H)); if (hist.current.length > 15) hist.current.shift(); };
@@ -58,8 +59,7 @@ export default function Creative() {
         <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">{works.map(w => <div key={w.id} className="card p-3">
           {w.type === "drawing" ? <img src={w.data} alt={w.title} className="w-full rounded-lg border" /> : <div className="rounded-lg bg-amber-50 p-3 text-sm whitespace-pre-line max-h-40 overflow-auto">{w.text}</div>}
           <div className="flex justify-between items-center mt-2"><div><b className="text-sm">{w.title}</b><div className="text-xs text-slate-400">{fmtDate(w.date)}</div></div>
-            <div className="flex gap-1">{w.type === "drawing" && <a href={w.data} download={`${w.title}.jpg`} className="text-xs rounded-lg bg-brand-50 text-brand-700 px-2 py-1 font-bold">Скачать</a>}<button onClick={() => confirmDel(w, removeWork)} className="text-xs rounded-lg bg-rose-50 text-rose-700 px-2 py-1 font-bold">Удалить</button></div></div>
+            <div className="flex gap-1">{w.type === "drawing" && <a href={w.data} download={`${w.title}.jpg`} className="text-xs rounded-lg bg-brand-50 text-brand-700 px-2 py-1 font-bold">Скачать</a>}{del === w.id ? <><button onClick={() => { removeWork(w.id); setDel(null); }} className="text-xs rounded-lg bg-rose-600 text-white px-2 py-1 font-bold">Да</button><button onClick={() => setDel(null)} className="text-xs rounded-lg bg-slate-100 px-2 py-1 font-bold">Нет</button></> : <button onClick={() => setDel(w.id)} className="text-xs rounded-lg bg-rose-50 text-rose-700 px-2 py-1 font-bold">Удалить</button>}</div></div>
         </div>)}</div>}
     </section></>;
 }
-function confirmDel(w, removeWork) { if (window.confirm(`Удалить «${w.title}»?`)) removeWork(w.id); }

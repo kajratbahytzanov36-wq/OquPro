@@ -33,7 +33,7 @@ export function Stars({ n = 0, of = 3 }) {
   return <span aria-label={`${n} из ${of} звёзд`}>{Array.from({ length: of }, (_, i) => <span key={i} className={i < n ? "" : "opacity-20 grayscale"}>⭐</span>)}</span>;
 }
 export function SpeakButton({ text, className = "", label = "Озвучить" }) {
-  return <button type="button" onClick={() => { if (!speak(text)) alert("Озвучивание не поддерживается этим браузером."); }} className={`inline-flex items-center gap-2 rounded-xl bg-brand-50 text-brand-700 px-3 py-2 text-sm font-bold hover:bg-brand-100 ${className}`} aria-label={`${label}: ${String(text).slice(0, 60)}`}><Volume2 size={16} />{label}</button>;
+  return <button type="button" onClick={e => { if (!speak(text)) e.currentTarget.title = "Озвучивание не поддерживается этим браузером"; }} className={`inline-flex items-center gap-2 rounded-xl bg-brand-50 text-brand-700 px-3 py-2 text-sm font-bold hover:bg-brand-100 ${className}`} aria-label={`${label}: ${String(text).slice(0, 60)}`}><Volume2 size={16} />{label}</button>;
 }
 export function Btn({ children, tone = "primary", className = "", ...p }) {
   const t = { primary: "bg-brand-600 text-white hover:bg-brand-700", soft: "bg-brand-50 text-brand-700 hover:bg-brand-100", ghost: "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50", danger: "bg-rose-50 text-rose-700 hover:bg-rose-100", mint: "bg-mint text-white hover:opacity-90" }[tone];
