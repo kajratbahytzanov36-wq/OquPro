@@ -188,7 +188,74 @@ a.card:hover,button.card:hover{transform:translateY(-3px);box-shadow:var(--shado
 .field input:focus{border-color:var(--brand-500)}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;z-index:100;animation:fade .2s}
 
+/* ---- photo design ---- */
+.logo-mark.ph,.tip-owl{background:url(img/owl.jpg) center/cover;font-size:0}
+.tip{display:flex;gap:12px;align-items:center}
+.tip-owl{width:46px;height:46px;border-radius:14px;flex:none;box-shadow:0 6px 14px rgba(38,59,101,.15)}
+.hero2{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;border-radius:32px;background:linear-gradient(110deg,#e3f8fa 0%,#eef3ff 60%,#f4edff 100%);padding:44px;position:relative;overflow:hidden}
+.hero2 h1{font-size:46px;margin-top:18px}
+.hero2 h1 span{color:var(--brand-600)}
+.hero2 p{color:#4b5b7c;margin-top:16px;font-size:17px;max-width:520px}
+.hero2 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.trust{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:13px;color:var(--muted);font-weight:700}
+.faces{display:flex}
+.faces i{width:36px;height:36px;border-radius:50%;border:3px solid #fff;margin-left:-10px;background-size:cover;background-position:center}
+.faces i:first-child{margin-left:0}
+.collage{position:relative;height:420px}
+.collage .p1{position:absolute;right:0;top:0;width:78%;height:100%;border-radius:28px;background:url(img/hero.jpg) center 30%/cover;box-shadow:0 24px 50px rgba(38,59,101,.22)}
+.collage .p2{position:absolute;left:0;bottom:24px;width:46%;height:46%;border-radius:22px;background:url(img/study.jpg) center/cover;border:6px solid #fff;box-shadow:0 18px 40px rgba(38,59,101,.2)}
+.float{position:absolute;background:#fff;border-radius:18px;padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 14px 30px rgba(38,59,101,.16);font-size:13px;font-weight:800;animation:bob 5s ease-in-out infinite}
+.float small{display:block;font-weight:600;color:var(--faint);font-size:11px}
+.float .fi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px}
+.float.f1{left:4%;top:8%}
+.float.f2{right:-6px;bottom:18%;animation-delay:-2.5s}
+
+.mod.ph{padding:0;overflow:hidden}
+.mod .img{height:170px;background-size:cover;background-position:center;position:relative;transition:transform .5s ease}
+.mod .img-w{overflow:hidden;position:relative}
+.mod:hover .img{transform:scale(1.06)}
+.mod .img-w::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,59,101,0) 45%,rgba(38,59,101,.35))}
+.mod .num{position:absolute;left:14px;top:14px;z-index:1;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:900;color:var(--navy)}
+.mod .emo{position:relative;z-index:2;margin:-26px 0 0 18px;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;border:4px solid #fff;box-shadow:0 8px 18px rgba(38,59,101,.14)}
+.mod .body{padding:34px 20px 20px;display:flex;flex-direction:column;flex:1}
+.mod.ph h3{margin-top:0}
+.mod .done-tag{position:absolute;right:14px;top:14px;z-index:1}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{overflow:hidden;padding:0}
+.step .img{height:180px;background-size:cover;background-position:center}
+.step .tx{padding:20px}
+.step .sn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--brand-500);color:#fff;font-weight:900;font-size:14px}
+.step h3{font-size:18px;margin-top:12px;font-weight:800}
+.step p{color:var(--muted);font-size:14px;margin-top:6px}
+
+.banner{position:relative;border-radius:28px;overflow:hidden;min-height:220px;display:flex;align-items:flex-end;background-size:cover;background-position:center;color:#fff}
+.banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,40,75,.82) 0%,rgba(20,40,75,.45) 55%,rgba(20,40,75,.05) 100%)}
+.banner .in{position:relative;padding:32px;max-width:640px}
+.banner .eyebrow{color:#a5ecf5}
+.banner h1,.banner h2{color:#fff}
+.banner p{color:rgba(255,255,255,.85);margin-top:8px}
+.banner .back{color:#fff;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:7px 12px;border-radius:999px;position:absolute;left:20px;top:20px}
+.banner .bemo{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:32px;margin-bottom:14px;border:3px solid rgba(255,255,255,.6)}
+.cta{margin-top:40px;min-height:260px;align-items:center}
+.cta .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.task-photo{height:120px;margin:-36px -36px 0;background-size:cover;background-position:center;border-radius:var(--radius) var(--radius) 0 0;position:relative}
+.task-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 30%,#fff);border-radius:inherit}
+.task .meta{position:relative;margin-top:14px;z-index:1}
+.foot-c{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--faint);font-weight:600}
+.foot-c a{color:var(--brand-600)}
+
 /* responsive */
+@media (max-width:1100px){.hero2{grid-template-columns:1fr}.collage{height:340px}.hero2 h1{font-size:40px}}
+@media (max-width:640px){
+  .hero2{padding:24px 20px;border-radius:24px;gap:20px}
+  .hero2 h1{font-size:30px}.hero2 p{font-size:15px}
+  .collage{height:280px}.float{font-size:12px;padding:8px 10px}.float.f2{right:0}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .banner{min-height:240px}.banner .in{padding:22px;padding-top:70px}
+  .task-photo{margin:-22px -22px 0;height:100px}
+  .task .meta{margin-top:12px}
+}
 @media (max-width:1180px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.owl{font-size:160px}}
 @media (max-width:900px){
   .side{display:none}
@@ -313,12 +380,12 @@ function shell(body,active,crumb){
   const tip=TIPS[new Date().getDate()%TIPS.length];
   return `<div class="app">
   <aside class="side">
-    <a href="#/" class="logo"><div class="logo-mark">🦉</div><div><b>DEFECTO <span>AI</span></b><small>Әр баланың әлемі</small></div></a>
+    <a href="#/" class="logo"><div class="logo-mark ph">🦉</div><div><b>DEFECTO <span>AI</span></b><small>Әр баланың әлемі</small></div></a>
     <div class="side-label">НЕГІЗГІ МӘЗІР</div>
     <nav class="nav">${NAV.map(n=>`<a href="${n.h}" class="${active===n.h?"on":""}">${ic(n.i)}${n.l}</a>`).join("")}</nav>
     <div class="side-label" style="margin-top:24px">ДАМУ БӨЛІМДЕРІ</div>
     <nav class="nav mods">${MODULES.map(m=>`<a href="#/modules/${m.slug}" class="${active==="m:"+m.slug?"on":""}"><span class="em">${m.icon}</span><span>${m.title}</span></a>`).join("")}</nav>
-    <div class="tip"><b>${ic("spark",17)} ДЕФИ кеңесі</b><p>${tip}</p></div>
+    <div class="tip"><div class="tip-owl" role="img" aria-label="Дефи үкі"></div><div><b>${ic("spark",15)} ДЕФИ кеңесі</b><p>${tip}</p></div></div>
   </aside>
   <main class="main">
     <header class="top">
@@ -326,7 +393,7 @@ function shell(body,active,crumb){
       <div class="crumb">${crumb||"Цифрлық даму кеңістігі"}</div>
       <div class="who"><span class="stars-pill" title="Жиналған жұлдыз">⭐ ${stars()}</span><span class="hi">Қош келдіңіз${st.name?", "+esc(st.name):""}!</span><a href="#/cabinet" class="avatar" title="${role.name}">${role.icon}</a></div>
     </header>
-    <div class="page">${body}</div>
+    <div class="page">${body}<footer class="foot-c"><span>© DEFECTO AI · Әр баланың мүмкіндігі ерекше</span><span>Фотолар: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span></footer></div>
     <nav class="bottom">${NAV.map(n=>`<a href="${n.h}" class="${active===n.h?"on":""}">${ic(n.i)}${n.l}</a>`).join("")}</nav>
   </main></div>`;
 }
@@ -335,30 +402,42 @@ function shell(body,active,crumb){
 function modCard(m,done){
   const ts=tasksOf(m.slug);const d=ts.filter(t=>done.has(t.id)).length;
   const foot=m.tool?`<span>Педагог құралы</span>`:`<span>${ts.length} тапсырма</span><span style="display:flex;align-items:center;gap:8px;color:var(--faint)">${d}/${ts.length}<span class="bar mini-bar"><i style="width:${ts.length?d/ts.length*100:0}%"></i></span></span>`;
-  return `<a href="#/modules/${m.slug}" class="card mod"><div class="row"><div class="ico" style="background:${m.color}">${m.icon}</div><span class="arr">${ic("arrow",20)}</span></div><h3>${pad(m.id)}. ${m.title}</h3><p>${m.desc}</p><div class="foot">${foot}</div></a>`;
+  const full=ts.length&&d===ts.length;
+  return `<a href="#/modules/${m.slug}" class="card mod ph"><div class="img-w"><div class="img" style="background-image:url(img/m-${m.slug}.jpg)" role="img" aria-label="${m.title}"></div><span class="num">${pad(m.id)}</span>${full?`<span class="badge done done-tag">✓ Аяқталды</span>`:""}</div><div class="emo" style="background:${m.color}">${m.icon}</div><div class="body" style="padding-top:12px"><div class="row"><h3>${m.title}</h3><span class="arr">${ic("arrow",20)}</span></div><p>${m.desc}</p><div class="foot">${foot}</div></div></a>`;
 }
 function vHome(){
   const done=solved();
   const stats=[{n:"15",t:"Даму бағыты",i:"book",c:"#f0f9ff",k:"#0284c7"},{n:"4",t:"Қолданушы рөлі",i:"users",c:"#f5f3ff",k:"#7c3aed"},{n:"6D",t:"Авторлық әдістеме",i:"star",c:"#fffbeb",k:"#d97706"},{n:done.size+"/"+TASKS.length,t:"Орындалған тапсырма",i:"trophy",c:"#ecfdf5",k:"#059669"}];
   return shell(`
-  <section class="hero">
-    <span class="blob" style="width:220px;height:220px;background:#c7f0f5;right:180px;top:-60px"></span>
-    <span class="blob" style="width:160px;height:160px;background:#e4d9ff;right:-40px;top:40px"></span>
-    <div class="hero-in">
+  <section class="hero2">
+    <span class="blob" style="width:260px;height:260px;background:#c7f0f5;left:38%;top:-90px"></span>
+    <div style="position:relative;z-index:1">
       <span class="chip">${ic("spark",14)} Жеке даму және ойын арқылы үйрену</span>
       <h1>Әр баланың мүмкіндігі — <span>ерекше әлем!</span></h1>
       <p>Сөйлеу, ойлау, сенсорика және әлеуметтік дағдыларды ойын арқылы қолдайтын цифрлық кеңістік.</p>
       <div class="acts"><a href="#/modules" class="btn btn-p">Оқуды бастау ${ic("arrow",17)}</a><a href="#/cabinet" class="btn btn-w">Жеке кабинет</a></div>
+      <div class="trust"><span class="faces">${["m-emotion","m-literacy","m-speech","m-phonemic"].map(f=>`<i style="background-image:url(img/${f}.jpg)"></i>`).join("")}</span><span>Дефектолог, ата-ана және бала —<br>бір кеңістікте</span></div>
     </div>
-    <div class="owl" aria-hidden="true">🦉</div>
+    <div class="collage" aria-hidden="true">
+      <div class="p1"></div><div class="p2"></div>
+      <div class="float f1"><span class="fi" style="background:#fff7e0">⭐</span><div>${done.size} жұлдыз<small>жиналды</small></div></div>
+      <div class="float f2"><span class="fi" style="background:var(--brand-50)">🧩</span><div>${TASKS.length} ойын<small>15 бағытта</small></div></div>
+    </div>
   </section>
   <div class="grid g4" style="margin-top:24px">${stats.map(x=>`<div class="card stat"><div class="si" style="background:${x.c};color:${x.k}">${ic(x.i,20)}</div><div class="n">${x.n}</div><div class="t">${x.t}</div></div>`).join("")}</div>
   <div class="sec-head"><div><div class="eyebrow">ОҚУ КЕҢІСТІГІ</div><h2>Даму бөлімдері</h2></div><a href="#/modules" class="link">Барлығын көру →</a></div>
-  <div class="grid g3">${MODULES.map(m=>modCard(m,done)).join("")}</div>`,"#/");
+  <div class="grid g3">${MODULES.map(m=>modCard(m,done)).join("")}</div>
+  <div class="sec-head"><div><div class="eyebrow">ӘДІСТЕМЕ</div><h2>Қалай жұмыс істейді?</h2></div></div>
+  <div class="steps">${[
+    {img:"art",t:"Бағытты таңдаңыз",p:"Баланың қажеттілігіне қарай 15 даму бөлімінің бірін ашыңыз."},
+    {img:"study",t:"Ойнап үйреніңіз",p:"Қысқа, түсінікті тапсырмалар — кеңес пен мадақпен бірге."},
+    {img:"family",t:"Дамуды бақылаңыз",p:"Нәтижелер 6D даму картасында көрнекі түрде жиналады."}
+  ].map((s,i)=>`<div class="card step"><div class="img" style="background-image:url(img/${s.img}.jpg)" role="img" aria-label="${s.t}"></div><div class="tx"><span class="sn">${i+1}</span><h3>${s.t}</h3><p>${s.p}</p></div></div>`).join("")}</div>
+  <section class="banner cta" style="background-image:url(img/kids.jpg)"><div class="in"><div class="eyebrow">БІРГЕ ӨСЕМІЗ</div><h2 style="font-size:30px;margin-top:6px">Әр кішкентай қадам — үлкен жетістік!</h2><p>Бүгін бір тапсырма орындап, баланың алғашқы жұлдызын жинаңыз.</p><div class="acts"><a href="#/modules" class="btn btn-p">Бастау ${ic("arrow",17)}</a><a href="#/development" class="btn btn-w">Даму картасы</a></div></div></section>`,"#/");
 }
 function vModules(){
   const done=solved();
-  return shell(`<h1 class="h1">Даму бөлімдері</h1><p class="lead">Баланың жеке қажеттілігіне сай бағытты таңдаңыз.</p>
+  return shell(`<section class="banner" style="background-image:url(img/m-games.jpg)"><div class="in"><div class="eyebrow">15 БАҒЫТ</div><h1 class="h1" style="margin-top:4px">Даму бөлімдері</h1><p>Баланың жеке қажеттілігіне сай бағытты таңдаңыз.</p></div></section>
   <div class="grid g3" style="margin-top:24px">${MODULES.map(m=>modCard(m,done)).join("")}</div>`,"#/modules","Барлық бөлім");
 }
 function vModule(slug){
@@ -372,8 +451,7 @@ function vModule(slug){
     body=`<div class="card empty">Бұл бөлім — педагог пен ата-анаға арналған құрал. Төмендегі мүмкіндіктер келесі кезеңде толық іске қосылады. Қазір демо нұсқасын <a class="link" href="${link}">${slug==="development"?"Даму картасынан":"Жеке кабинеттен"}</a> көруге болады.</div>
     <div class="grid g3" style="margin-top:16px">${m.tasks.map((t,i)=>`<div class="card tool"><div class="ico">${["✨","📝","📊"][i%3]}</div><div style="flex:1"><b>${t}</b></div><span class="badge soon">Жақында</span></div>`).join("")}</div>`;
   }
-  return shell(`<a href="#/modules" class="back">${ic("left",16)} Барлық бөлім</a>
-  <div class="card mhead" style="margin-top:16px"><div class="ico" style="background:${m.color}">${m.icon}</div><div><div class="eyebrow">БӨЛІМ ${pad(m.id)}</div><h1 class="h1" style="margin-top:4px">${m.title}</h1><p class="lead">${m.desc}</p></div></div>
+  return shell(`<section class="banner" style="background-image:url(img/m-${m.slug}.jpg);min-height:280px"><a href="#/modules" class="back">${ic("left",16)} Барлық бөлім</a><div class="in"><div class="bemo" style="background:${m.color}">${m.icon}</div><div class="eyebrow">БӨЛІМ ${pad(m.id)}</div><h1 class="h1" style="margin-top:4px">${m.title}</h1><p>${m.desc}</p></div></section>
   <div class="sec-head" style="margin-top:32px"><h2>${list.length?"Тапсырмалар":"Мүмкіндіктер"}</h2>${list.length?`<span class="badge">${list.filter(t=>done.has(t.id)).length} / ${list.length} орындалды</span>`:""}</div>
   ${body}`,"m:"+slug,m.title);
 }
@@ -389,6 +467,7 @@ function drawTask(){
   const list=tasksOf(t.m);const next=list[list.indexOf(t)+1];
   const K="АӘБВ";
   box.innerHTML=`<div class="card task">
+    <div class="task-photo" style="background-image:url(img/m-${t.m}.jpg)"></div>
     <div class="meta"><span>${t.age}</span><span>${t.level} деңгей</span></div>
     <div class="big" aria-hidden="true">${t.pic||"🦉"}</div>
     <h1>${t.title}</h1><p class="q">${esc(t.q)}</p>
@@ -427,7 +506,7 @@ function vDev(){
   const at=load().attempts;const total=at.length;const correct=at.filter(a=>a.correct).length;
   const dimVal={};DIMS.forEach(d=>{const ts=TASKS.filter(t=>modBy(t.m).dim===d.k);const s=solved();const n=ts.filter(t=>s.has(t.id)).length;dimVal[d.k]={n,all:ts.length,v:ts.length?Math.round(n/ts.length*100):0}});
   const fmt=iso=>{try{return new Date(iso).toLocaleString("kk-KZ",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
-  return shell(`<h1 class="h1">Жеке даму картасы</h1><p class="lead">Орындалған тапсырмалар бойынша демо көрсеткіштер.</p>
+  return shell(`<section class="banner" style="background-image:url(img/study.jpg)"><div class="in"><div class="eyebrow">6D ӘДІСТЕМЕ</div><h1 class="h1" style="margin-top:4px">Жеке даму картасы</h1><p>Орындалған тапсырмалар бойынша демо көрсеткіштер.</p></div></section>
   <div class="grid g3" style="margin-top:24px">${[{n:total,t:"Әрекет саны",i:"chart"},{n:correct,t:"Дұрыс жауап",i:"check"},{n:total?Math.round(correct/total*100)+"%":"—",t:"Дұрыс орындау үлесі",i:"trophy"}].map(x=>`<div class="card stat"><div class="si" style="background:var(--brand-50);color:var(--brand-600)">${ic(x.i,20)}</div><div class="n">${x.n}</div><div class="t">${x.t}</div></div>`).join("")}</div>
   <div class="card panel"><h2 style="font-size:20px">6D даму бағыттары</h2><p class="lead" style="font-size:14px">Бұл бағыттар педагогикалық бақылауға арналған. Көрсеткіштер диагноз болып саналмайды.</p>
     ${DIMS.map(d=>{const x=dimVal[d.k];return `<div class="dim"><div class="l">${d.n}<span>${x.n?`${x.n}/${x.all} тапсырма · ${x.v}%`:"Бақылау қажет"}</span></div><div class="bar"><i style="width:${x.v}%"></i></div></div>`}).join("")}
@@ -444,7 +523,7 @@ function bindDev(){
 function vCabinet(){
   const st=load();const role=ROLES.find(r=>r.id===st.role)||ROLES[1];const s=stars();
   const extra={ADMIN:"Платформа баптаулары, қолданушылар мен рөлдерді басқару.",SPECIALIST:"Балалардың профилі, сабақ жоспары және тапсырмалар нәтижесі.",PARENT:"Үй жаттығулары, баланың жетістіктері және маманмен кері байланыс.",CHILD:"Ойындар, тапсырмалар және жиналған жұлдыздар."}[role.id];
-  return shell(`<h1 class="h1">Жеке кабинет</h1><p class="lead">Демо нұсқада қолданушы рөлін ауыстырып, әр кабинетті көруге болады.</p>
+  return shell(`<section class="banner" style="background-image:url(img/family.jpg)"><div class="in"><div class="eyebrow">КАБИНЕТ</div><h1 class="h1" style="margin-top:4px">Жеке кабинет</h1><p>Демо нұсқада қолданушы рөлін ауыстырып, әр кабинетті көруге болады.</p></div></section>
   <div class="grid g4" style="margin-top:24px">${ROLES.map(r=>`<button class="card role ${r.id===role.id?"on":""}" data-role="${r.id}" aria-pressed="${r.id===role.id}"><div class="e">${r.icon}</div><b>${r.name}</b><small>${r.desc}</small></button>`).join("")}</div>
   <div class="card panel">
     <div class="panel-h"><div class="ico" style="background:var(--brand-50)">${role.icon}</div><div><div class="eyebrow">БЕЛСЕНДІ РӨЛ</div><h2 style="font-size:22px">${role.name}</h2><p class="lead" style="margin-top:2px;font-size:14px">${extra}</p></div></div>
