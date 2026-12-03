@@ -6,6 +6,7 @@ import { useStore } from "@/lib/store";
 import { GRADES, type Grade } from "@/lib/types";
 import { cn, timeAgo } from "@/lib/utils";
 import { Avatar, Badge, Button, Card, DemoNotice, PageHeader, Select } from "@/components/ui";
+import { useConfirm } from "@/components/confirm";
 import { RobotMascot } from "@/components/art";
 import { Markdown } from "@/components/markdown";
 
@@ -19,6 +20,7 @@ const PROMPTS = [
 ];
 
 function Chat() {
+  const ask = useConfirm();
   const { data, user, addChat, clearChat } = useStore();
   const params = useSearchParams();
   const [input, setInput] = useState(params.get("q") ?? "");
@@ -67,7 +69,7 @@ function Chat() {
             <Select value={grade} onChange={(e) => setGrade(Number(e.target.value) as Grade)} className="!w-auto" aria-label="Түсіндіру деңгейі">
               {GRADES.map((g) => <option key={g} value={g}>{g}-сынып деңгейі</option>)}
             </Select>
-            <Button variant="ghost" onClick={() => confirm("Сөйлесу тарихын өшіресіз бе?") && clearChat()} disabled={!data.chat.length}><Eraser className="h-4 w-4" /> Тазалау</Button>
+            <Button variant="ghost" onClick={() => ask("Сөйлесу тарихын өшіресіз бе?", () => clearChat())} disabled={!data.chat.length}><Eraser className="h-4 w-4" /> Тазалау</Button>
           </div>
         }
       />

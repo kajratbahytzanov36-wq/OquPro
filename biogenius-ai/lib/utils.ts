@@ -94,6 +94,12 @@ export function toCsv(rows: Record<string, string | number | undefined>[]): stri
 export function downloadFile(filename: string, content: string, mime = "text/csv;charset=utf-8") {
   // UTF-8 BOM — Excel қазақ әріптерін дұрыс ашуы үшін
   const blob = new Blob(["﻿" + content], { type: mime });
+  // Статикалық демо (артефакт) өз сақтау функциясын береді — ол бар болса, соны қолданамыз
+  const hook = (globalThis as { __biogeniusSave?: (name: string, data: Blob) => void }).__biogeniusSave;
+  if (hook) {
+    hook(filename, blob);
+    return;
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

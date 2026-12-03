@@ -1,12 +1,15 @@
 "use client";
 import { StoreProvider } from "@/lib/store";
 import { Toaster } from "./toaster";
+import { ConfirmProvider } from "./confirm";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <StoreProvider>
-      {children}
-      <Toaster />
+      <ConfirmProvider>
+        {children}
+        <Toaster />
+      </ConfirmProvider>
     </StoreProvider>
   );
 }

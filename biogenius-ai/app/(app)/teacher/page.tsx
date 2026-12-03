@@ -15,6 +15,7 @@ import { AXIS, GRID, SERIES, TOOLTIP } from "@/lib/chart";
 import { GRADES, type Assignment, type AssignmentType, type CustomQuiz, type Grade, type StudentData, type UserProfile } from "@/lib/types";
 import { cn, downloadFile, formatDate, timeAgo, toCsv } from "@/lib/utils";
 import { Avatar, Badge, Button, Card, EmptyState, Field, Input, Modal, PageHeader, Select, Stat, Tabs, Textarea } from "@/components/ui";
+import { useConfirm } from "@/components/confirm";
 import { RoleGuard } from "@/components/app-shell";
 import { QuizBuilder } from "@/components/teacher/quiz-builder";
 
@@ -53,6 +54,7 @@ function exportCsv(name: string, rows: StudentRow[]) {
 
 // ─── Сыныптар ────────────────────────────────────────────────────
 function ClassesTab({ onOpen }: { onOpen: (id: string) => void }) {
+  const ask = useConfirm();
   const { createClass, deleteClass, toast } = useStore();
   const { classes } = useTeacherData();
   const [f, setF] = useState({ name: "", grade: "8" });
@@ -73,7 +75,7 @@ function ClassesTab({ onOpen }: { onOpen: (id: string) => void }) {
           <Card key={c.id} className="space-y-3">
             <div className="flex items-start justify-between gap-2">
               <div><h3 className="font-display text-lg font-semibold text-ink">{c.name}</h3><p className="text-sm text-ink-3">{c.grade}-сынып · {c.studentIds.length} оқушы</p></div>
-              <button onClick={() => confirm(`«${c.name}» сыныбын және оның тапсырмаларын өшіресіз бе?`) && deleteClass(c.id)} className="p-1 text-ink-4 hover:text-red-400" aria-label="Сыныпты өшіру"><Trash2 className="h-4 w-4" /></button>
+              <button onClick={() => ask(`«${c.name}» сыныбын және оның тапсырмаларын өшіресіз бе?`, () => deleteClass(c.id))} className="p-1 text-ink-4 hover:text-red-400" aria-label="Сыныпты өшіру"><Trash2 className="h-4 w-4" /></button>
             </div>
             <div className="flex items-center gap-2 rounded-xl bg-bg2 px-3 py-2">
               <span className="text-xs text-ink-4">Қосылу коды:</span>
@@ -99,6 +101,7 @@ function ClassesTab({ onOpen }: { onOpen: (id: string) => void }) {
 
 // ─── Оқушылар ────────────────────────────────────────────────────
 function StudentsTab({ classId, setClassId }: { classId: string; setClassId: (id: string) => void }) {
+  const ask = useConfirm();
   const { addStudent, removeStudent, topics, mode } = useStore();
   const { classes, rowsFor } = useTeacherData();
   const [f, setF] = useState({ fullName: "", email: "" });
@@ -145,7 +148,7 @@ function StudentsTab({ classId, setClassId }: { classId: string; setClassId: (id
                     <td className="pr-3 tabular-nums">{r.avgQuiz === null ? "—" : <span className={r.avgQuiz < 60 ? "text-red-300" : ""}>{r.avgQuiz}%</span>}</td>
                     <td className="pr-3 tabular-nums">{r.labs}/7</td>
                     <td className="pr-3 text-xs text-ink-4">{r.last ? timeAgo(r.last) : "—"}</td>
-                    <td className="text-right"><button onClick={() => klass && confirm(`${r.user.fullName} сыныптан шығарылсын ба?`) && removeStudent(klass.id, r.user.id)} className="p-1 text-ink-4 hover:text-red-400" aria-label="Сыныптан шығару"><UserMinus className="h-4 w-4" /></button></td>
+                    <td className="text-right"><button onClick={() => klass && ask(`${r.user.fullName} сыныптан шығарылсын ба?`, () => removeStudent(klass.id, r.user.id))} className="p-1 text-ink-4 hover:text-red-400" aria-label="Сыныптан шығару"><UserMinus className="h-4 w-4" /></button></td>
                   </tr>
                 ))}
               </tbody>
@@ -200,6 +203,7 @@ function StudentsTab({ classId, setClassId }: { classId: string; setClassId: (id
 // ─── Тапсырмалар ─────────────────────────────────────────────────
 const TYPE_LABEL: Record<AssignmentType, string> = { lesson: "Сабақ", quiz: "Тест", homework: "Үй жұмысы" };
 function AssignmentsTab() {
+  const ask = useConfirm();
   const { db, topics, createAssignment, deleteAssignment } = useStore();
   const { classes, assignments, quizzes, rowsFor } = useTeacherData();
   const inWeek = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
@@ -235,7 +239,7 @@ function AssignmentsTab() {
                 <p className={cn("mt-1 text-xs", overdue ? "text-red-300" : "text-ink-4")}>Мерзімі: {formatDate(a.dueDate)}{overdue && " · мерзімі өтті"}</p>
               </div>
               <div className="text-center"><p className="font-display text-2xl font-bold text-ink">{c.done}/{c.total}</p><p className="text-xs text-ink-4">орындады</p></div>
-              <button onClick={() => confirm(`«${a.title}» тапсырмасын өшіресіз бе?`) && deleteAssignment(a.id)} className="p-1 text-ink-4 hover:text-red-400" aria-label="Тапсырманы өшіру"><Trash2 className="h-4 w-4" /></button>
+              <button onClick={() => ask(`«${a.title}» тапсырмасын өшіресіз бе?`, () => deleteAssignment(a.id))} className="p-1 text-ink-4 hover:text-red-400" aria-label="Тапсырманы өшіру"><Trash2 className="h-4 w-4" /></button>
             </Card>
           );
         })}
@@ -273,6 +277,7 @@ function AssignmentsTab() {
 
 // ─── Тесттер ─────────────────────────────────────────────────────
 function QuizzesTab() {
+  const ask = useConfirm();
   const { deleteQuiz } = useStore();
   const { quizzes } = useTeacherData();
   const [edit, setEdit] = useState<CustomQuiz | "new" | null>(null);
@@ -290,7 +295,7 @@ function QuizzesTab() {
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button size="sm" variant="secondary" onClick={() => setEdit(q)}><Pencil className="h-4 w-4" /> Өңдеу</Button>
                 <Link href={`/bio-quiz?quiz=custom:${q.id}`} className="inline-flex items-center rounded-xl border border-line px-3 py-1.5 text-sm text-ink-2 hover:text-ink">Алдын ала көру</Link>
-                <Button size="sm" variant="ghost" onClick={() => confirm(`«${q.title}» тестін өшіресіз бе?`) && deleteQuiz(q.id)}><Trash2 className="h-4 w-4" /></Button>
+                <Button size="sm" variant="ghost" onClick={() => ask(`«${q.title}» тестін өшіресіз бе?`, () => deleteQuiz(q.id))}><Trash2 className="h-4 w-4" /></Button>
               </div>
             </Card>
           ))}
@@ -432,6 +437,7 @@ function StatsTab({ classId, setClassId }: { classId: string; setClassId: (id: s
 
 // ─── Тақырыптар ──────────────────────────────────────────────────
 function TopicsTab() {
+  const ask = useConfirm();
   const { topics, addCustomTopic, deleteCustomTopic, db } = useStore();
   const [grade, setGrade] = useState<Grade>(8);
   const [f, setF] = useState({ title: "", section: "Мұғалім қосқан", summary: "", objectives: "", terms: "" });
@@ -461,7 +467,7 @@ function TopicsTab() {
                 <p className="text-xs text-ink-4">{t.section}</p>
               </div>
               <Link href={`/bio-class/lesson/${t.id}`} className="text-sm text-cyan hover:underline">Ашу / өңдеу</Link>
-              {t.custom && <button onClick={() => confirm(`«${t.title}» тақырыбын өшіресіз бе?`) && deleteCustomTopic(t.id)} className="p-1 text-ink-4 hover:text-red-400" aria-label="Тақырыпты өшіру"><Trash2 className="h-4 w-4" /></button>}
+              {t.custom && <button onClick={() => ask(`«${t.title}» тақырыбын өшіресіз бе?`, () => deleteCustomTopic(t.id))} className="p-1 text-ink-4 hover:text-red-400" aria-label="Тақырыпты өшіру"><Trash2 className="h-4 w-4" /></button>}
             </li>
           ))}
         </ul>

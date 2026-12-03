@@ -2,7 +2,7 @@
 // Стильдендірілген адам денесі: қарапайым геометриядан құрастырылған,
 // мүшелерді басуға болады. Нақты медициналық модель емес — оқу сызбасы.
 import { Canvas } from "@react-three/fiber";
-import { Html, OrbitControls } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 import { useState, type ReactNode } from "react";
 
 export type OrganId = "skeleton" | "muscles" | "brain" | "heart" | "lungs" | "digestive" | "nervous" | "circulatory" | "urinary" | "reproductive";
@@ -12,8 +12,11 @@ interface Props {
   onSelect: (id: OrganId) => void;
   xray: boolean;
 }
+interface BodyProps extends Props {
+  onHover: (label: string | null) => void;
+}
 
-function Hit({ id, selected, onSelect, color, children, label }: { id: OrganId; selected: OrganId | null; onSelect: (id: OrganId) => void; color: string; children: (mat: ReactNode) => ReactNode; label?: string }) {
+function Hit({ id, selected, onSelect, onHover, color, children, label }: { id: OrganId; selected: OrganId | null; onSelect: (id: OrganId) => void; onHover: (label: string | null) => void; color: string; children: (mat: ReactNode) => ReactNode; label?: string }) {
   const [hover, setHover] = useState(false);
   const active = selected === id;
   const dim = selected !== null && !active;
@@ -30,22 +33,17 @@ function Hit({ id, selected, onSelect, color, children, label }: { id: OrganId; 
   return (
     <group
       onClick={(e) => { e.stopPropagation(); onSelect(id); }}
-      onPointerOver={(e) => { e.stopPropagation(); setHover(true); document.body.style.cursor = "pointer"; }}
-      onPointerOut={() => { setHover(false); document.body.style.cursor = "auto"; }}
+      onPointerOver={(e) => { e.stopPropagation(); setHover(true); onHover(label ?? null); document.body.style.cursor = "pointer"; }}
+      onPointerOut={() => { setHover(false); onHover(null); document.body.style.cursor = "auto"; }}
     >
       {children(mat)}
-      {(hover || active) && label && (
-        <Html center distanceFactor={8} position={[0, 0.25, 0.6]}>
-          <span className="pointer-events-none whitespace-nowrap rounded-md bg-black/80 px-2 py-0.5 text-[11px] text-white">{label}</span>
-        </Html>
-      )}
     </group>
   );
 }
 
-function Body({ selected, onSelect, xray }: Props) {
+function Body({ selected, onSelect, xray, onHover }: BodyProps) {
   const skin = <meshStandardMaterial color="#7dd3fc" transparent opacity={xray ? 0.08 : 0.22} roughness={0.2} metalness={0.1} />;
-  const h = { selected, onSelect };
+  const h = { selected, onSelect, onHover };
   return (
     <group position={[0, -0.2, 0]}>
       {/* тері қабығы */}
@@ -139,13 +137,18 @@ function Body({ selected, onSelect, xray }: Props) {
 }
 
 export default function HumanBody3D(props: Props) {
+  // Белгі HTML-де, Canvas-тан тыс: drei <Html> бетті ауыстырғанда DOM қатесін береді
+  const [hovered, setHovered] = useState<string | null>(null);
   return (
+    <div className="relative h-full w-full">
+    {hovered && <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-md bg-black/80 px-2 py-1 text-xs text-white">{hovered}</span>}
     <Canvas camera={{ position: [0, 1, 6.2], fov: 42 }} dpr={[1, 2]} gl={{ alpha: true, antialias: true }}>
       <ambientLight intensity={0.7} />
       <directionalLight position={[3, 5, 4]} intensity={1.6} />
       <pointLight position={[-4, 2, 3]} intensity={25} color="#35C6E8" />
-      <Body {...props} />
+      <Body {...props} onHover={setHovered} />
       <OrbitControls enablePan={false} minDistance={3.5} maxDistance={9} target={[0, 0.9, 0]} />
     </Canvas>
+    </div>
   );
 }

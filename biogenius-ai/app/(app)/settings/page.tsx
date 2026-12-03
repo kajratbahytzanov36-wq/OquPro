@@ -7,10 +7,12 @@ import { fieldErrors, profileSchema } from "@/lib/validation";
 import { GRADES, type Grade, type Role } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Avatar, Badge, Button, Card, Field, Input, PageHeader, Select } from "@/components/ui";
+import { useConfirm } from "@/components/confirm";
 
 const ROLE_LABEL: Record<Role, string> = { student: "Оқушы", teacher: "Мұғалім", admin: "Әкімші" };
 
 export default function SettingsPage() {
+  const ask = useConfirm();
   const { user, db, mode, updateProfile, setLang, resetDemo, setUserRole, joinClass } = useStore();
   const t = useT();
   const [f, setF] = useState({ fullName: user?.fullName ?? "", grade: String(user?.grade ?? 8), school: user?.school ?? "" });
@@ -107,7 +109,7 @@ export default function SettingsPage() {
             <Card>
               <h2 className="mb-2 flex items-center gap-2 font-display text-lg font-semibold text-ink"><RotateCcw className="h-5 w-5 text-amber-300" /> Демо деректер</h2>
               <p className="mb-3 text-sm text-ink-3">Барлық жергілікті өзгерістерді өшіріп, бастапқы демо деректерді қалпына келтіреді. Сіз жүйеден шығасыз.</p>
-              <Button variant="danger" onClick={() => confirm("Барлық жергілікті деректер өшіріліп, демо қалпына келтірілсін бе?") && resetDemo()}><RotateCcw className="h-4 w-4" /> Демоны қалпына келтіру</Button>
+              <Button variant="danger" onClick={() => ask("Барлық жергілікті деректер өшіріліп, демо қалпына келтірілсін бе?", () => resetDemo())}><RotateCcw className="h-4 w-4" /> Демоны қалпына келтіру</Button>
             </Card>
           )}
         </div>

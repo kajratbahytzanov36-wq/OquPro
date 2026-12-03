@@ -8,6 +8,7 @@ import { fieldErrors, researchCompleteSchema, researchSchema } from "@/lib/valid
 import { AXIS, GRID, SERIES, TOOLTIP } from "@/lib/chart";
 import { formatDate, nowIso, uid } from "@/lib/utils";
 import { Badge, Button, Card, EmptyState, Field, Input, PageHeader, Textarea } from "@/components/ui";
+import { useConfirm } from "@/components/confirm";
 
 const blank = (): ResearchProject => ({
   id: uid(), title: "", question: "", hypothesis: "", objectives: "", methodology: "",
@@ -154,6 +155,7 @@ function Slideshow({ p, onClose }: { p: ResearchProject; onClose: () => void }) 
 }
 
 export default function BioResearchPage() {
+  const ask = useConfirm();
   const { data, deleteResearch } = useStore();
   const [editing, setEditing] = useState<ResearchProject | null>(null);
   const [show, setShow] = useState<ResearchProject | null>(null);
@@ -180,7 +182,7 @@ export default function BioResearchPage() {
               <div className="mt-4 flex flex-wrap gap-2">
                 <Button size="sm" variant="secondary" onClick={() => setEditing(p)}><Pencil className="h-4 w-4" /> Өңдеу</Button>
                 <Button size="sm" variant="secondary" onClick={() => setShow(p)}><Presentation className="h-4 w-4" /> Презентация</Button>
-                <Button size="sm" variant="ghost" onClick={() => confirm(`«${p.title}» жобасын өшіресіз бе?`) && deleteResearch(p.id)}><Trash2 className="h-4 w-4" /> Өшіру</Button>
+                <Button size="sm" variant="ghost" onClick={() => ask(`«${p.title}» жобасын өшіресіз бе?`, () => deleteResearch(p.id))}><Trash2 className="h-4 w-4" /> Өшіру</Button>
               </div>
             </Card>
           ))}

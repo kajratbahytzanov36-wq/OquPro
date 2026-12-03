@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "test": "node --import ./tests/register.mjs --experimental-strip-types --no-warnings --test tests/*.test.ts"
+    "test": "node --import ./tests/register.mjs --experimental-strip-types --no-warnings --test tests/*.test.ts",
+    "build:html": "node scripts/build-html.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
@@ -31,6 +32,7 @@
     "@types/react-dom": "^19.1.9",
     "@types/three": "^0.180.0",
     "autoprefixer": "^10.4.21",
+    "esbuild": "^0.24.2",
     "postcss": "^8.5.6",
     "tailwindcss": "3.4.19",
     "typescript": "^5.9.2"
