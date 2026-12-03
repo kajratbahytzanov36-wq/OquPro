@@ -13,7 +13,7 @@ export default function Student() {
   const fresh = allLessonKeys().filter(l => !L[l.key]).map(l => l.key);
   const suggest = [...weak, ...fresh].slice(0, 4);
   const goals = progress.goals || [];
-  return <><PageTitle eyebrow="Личный кабинет" title={`${profile.avatar} Кабинет ученика`} description={`${profile.name}, здесь собраны твои занятия, задания и достижения.`} />
+  return <><PageTitle photo="grade2" alt="Дети пишут в тетрадях" eyebrow="Личный кабинет" title={`${profile.avatar} Кабинет ученика`} description={`${profile.name}, здесь собраны твои занятия, задания и достижения.`} />
     <StatsRow progress={progress} goal={profile.weeklyGoal} />
     <div className="grid lg:grid-cols-2 gap-5 mt-6">
       <div className="card p-6"><SectionTitle title="📌 Задания от учителя" />

@@ -23,7 +23,7 @@ function Inner() {
     setRole(r); router.push(home[r]);
   }
   function confirmPin(e) { e.preventDefault(); if (pin === state.pin) { setRole(target); const r = target; setTarget(null); router.push(home[r]); } else setErr("Неверный PIN"); }
-  return <><PageTitle eyebrow="Вход" title="Профили и роли" description="Выберите, кто сейчас пользуется платформой. Профили и прогресс хранятся только в этом браузере — без регистрации и без передачи данных в интернет." />
+  return <><PageTitle photo="kids-group" alt="Дети" eyebrow="Вход" title="Профили и роли" description="Выберите, кто сейчас пользуется платформой. Профили и прогресс хранятся только в этом браузере — без регистрации и без передачи данных в интернет." />
     <SectionTitle title="Кто вы?" subtitle={state.pin ? "Для ролей взрослых нужен PIN (задаётся в Настройках)." : "Совет: задайте PIN взрослого в Настройках, чтобы ребёнок не открывал кабинеты взрослых."} />
     <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">{Object.keys(roleNames).map(r => <button key={r} onClick={() => chooseRole(r)} className={`card p-5 text-left transition hover:-translate-y-1 ${state.role === r ? "ring-2 ring-brand-500 bg-brand-50" : want === r ? "ring-2 ring-amber-400" : ""}`}>
       <div className="text-4xl">{roleInfo[r][0]}</div><div className="font-black text-lg mt-3">{roleNames[r]}</div><p className="text-sm text-slate-500">{roleInfo[r][1]}</p>{state.role === r && <span className="text-brand-700 text-sm font-bold mt-2 block">✓ Текущая роль</span>}</button>)}</div>

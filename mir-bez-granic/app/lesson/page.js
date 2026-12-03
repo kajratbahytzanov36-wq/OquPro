@@ -7,6 +7,7 @@ import { subjectBySlug } from "@/lib/data";
 import { useApp } from "@/lib/store";
 import { speak, stopSpeak } from "@/lib/speak";
 import { PageTitle, SpeakButton, Btn, Stars, Bar, Loading, EmptyCard, Pill } from "@/components/UI";
+import { lessonPhoto } from "@/lib/photos";
 
 function LessonContent() {
   const p = useSearchParams();
@@ -57,7 +58,7 @@ function LessonContent() {
     else { recordLesson(`${slug}:${n}`, score, qs.length, Math.round((Date.now() - started.current) / 1000)); setStage("done"); }
   }
 
-  const head = <PageTitle eyebrow={`${subj.emoji} ${subj.name} · Тема ${n + 1} · ${profile.grade} класс`} title={topic.title} description={topic.desc} action={prev && <div className="text-right"><Stars n={prev.stars} /><div className="text-xs text-slate-500">лучший результат {Math.round(prev.best * 100)}%</div></div>} />;
+  const head = <PageTitle photo={lessonPhoto(slug, n)} alt={topic.title} eyebrow={`${subj.emoji} ${subj.name} · Тема ${n + 1} · ${profile.grade} класс`} title={topic.title} description={topic.desc} action={prev && <div><Stars n={prev.stars} /><div className="text-xs text-slate-500">лучший результат {Math.round(prev.best * 100)}%</div></div>} />;
 
   if (stage === "learn") return <>{head}
     <div className="grid lg:grid-cols-[1fr_320px] gap-5">

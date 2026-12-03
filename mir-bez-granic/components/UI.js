@@ -3,8 +3,13 @@ import Link from "next/link";
 import { Volume2 } from "lucide-react";
 import { speak, canSpeak } from "@/lib/speak";
 import { useApp, roleNames } from "@/lib/store";
+import { photo } from "@/lib/photos";
 
-export function PageTitle({ eyebrow, title, description, action }) {
+export function PageTitle({ eyebrow, title, description, action, photo: img, alt = "" }) {
+  if (img) return <div className="card overflow-hidden mb-7 grid md:grid-cols-[1.15fr_1fr]">
+    <div className="relative h-44 md:h-auto md:min-h-[230px] md:order-2"><img src={photo(img)} alt={alt} className="absolute inset-0 w-full h-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-white/70 via-transparent to-transparent md:from-white md:via-white/0" /></div>
+    <div className="p-6 md:p-8 flex flex-col justify-center gap-4 md:order-1">{eyebrow && <div className="text-xs uppercase tracking-widest text-brand-600 font-extrabold">{eyebrow}</div>}<h1 className="text-3xl md:text-4xl font-black -mt-2">{title}</h1>{description && <p className="text-slate-500 max-w-2xl">{description}</p>}{action && <div>{action}</div>}</div>
+  </div>;
   return <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7"><div>{eyebrow && <div className="text-xs uppercase tracking-widest text-brand-600 font-extrabold mb-2">{eyebrow}</div>}<h1 className="text-3xl md:text-4xl font-black">{title}</h1>{description && <p className="text-slate-500 mt-2 max-w-2xl">{description}</p>}</div>{action}</div>;
 }
 export function SectionTitle({ title, subtitle, action }) {
@@ -34,6 +39,7 @@ export function Btn({ children, tone = "primary", className = "", ...p }) {
   const t = { primary: "bg-brand-600 text-white hover:bg-brand-700", soft: "bg-brand-50 text-brand-700 hover:bg-brand-100", ghost: "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50", danger: "bg-rose-50 text-rose-700 hover:bg-rose-100", mint: "bg-mint text-white hover:opacity-90" }[tone];
   return <button {...p} className={`rounded-xl px-4 py-2.5 font-bold disabled:opacity-40 disabled:cursor-not-allowed transition ${t} ${className}`}>{children}</button>;
 }
+export function Photo({ name, alt = "", className = "" }) { return <img src={photo(name)} alt={alt} loading="lazy" className={`w-full object-cover ${className}`} />; }
 export function Loading() { return <div className="card p-8 text-center text-slate-400">Загрузка…</div>; }
 
 // Кабинеты взрослых открываются только в соответствующей роли (и с PIN, если он задан)

@@ -12,7 +12,7 @@ function Specialist() {
   const child = useChild(id);
   const pr = state.progress[child.id];
   const [goal, setGoal] = useState(""); const [note, setNote] = useState("");
-  return <><PageTitle eyebrow="Сопровождение и поддержка" title="Кабинет специалиста" description="Индивидуальные цели, наблюдения и адаптация среды для каждого ребёнка." />
+  return <><PageTitle photo="grade3" alt="Взрослый помогает ребёнку" eyebrow="Сопровождение и поддержка" title="Кабинет специалиста" description="Индивидуальные цели, наблюдения и адаптация среды для каждого ребёнка." />
     <ChildPicker value={child.id} onChange={setId} />
     <div className="grid lg:grid-cols-2 gap-5 mt-5">
       <div className="card p-6"><SectionTitle title="🎯 Индивидуальные цели" subtitle="Небольшие достижимые шаги. Ребёнок видит их в своём кабинете." />

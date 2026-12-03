@@ -70,7 +70,7 @@ export function AppShell({ children }) {
       <main id="main" className="min-w-0 flex-1 p-4 md:p-7 lg:p-9">
         {!storageOk && <div className="mb-4 rounded-xl bg-amber-50 text-amber-900 p-3 text-sm">Браузер не разрешает сохранять данные — прогресс сохранится только до закрытия вкладки.</div>}
         {children}
-        <footer className="text-center text-xs text-slate-400 py-8">© 2026 «МИР БЕЗ ГРАНИЦ» · Данные хранятся только в этом браузере</footer>
+        <footer className="text-center text-xs text-slate-400 py-8">© 2026 «МИР БЕЗ ГРАНИЦ» · Данные хранятся только в этом браузере · Фотографии: Unsplash</footer>
       </main>
     </div>
     {toast && <div role="status" className="fixed bottom-5 right-5 z-50 card p-4 flex items-center gap-3 shadow-soft max-w-xs toast-in"><div className="text-4xl">{toast.emoji}</div><div><div className="text-xs font-bold text-emerald-600">Новое достижение!</div><div className="font-black">{toast.title}</div></div></div>}

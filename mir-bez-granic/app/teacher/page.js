@@ -29,7 +29,7 @@ function Teacher() {
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "otchet-klassa.csv"; a.click(); URL.revokeObjectURL(a.href);
   }
 
-  return <><PageTitle eyebrow="Рабочее пространство педагога" title="Кабинет учителя" description="Прогресс учеников, выдача заданий, связь с родителями и отчёты." action={<div className="flex gap-2 no-print"><Btn tone="ghost" onClick={csv}>⬇ Отчёт CSV</Btn><Btn tone="ghost" onClick={() => window.print()}>🖨 Печать</Btn></div>} />
+  return <><PageTitle photo="classroom" alt="Учитель в классе" eyebrow="Рабочее пространство педагога" title="Кабинет учителя" description="Прогресс учеников, выдача заданий, связь с родителями и отчёты." action={<div className="flex gap-2 no-print"><Btn tone="ghost" onClick={csv}>⬇ Отчёт CSV</Btn><Btn tone="ghost" onClick={() => window.print()}>🖨 Печать</Btn></div>} />
     <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4"><Stat icon={<Users />} label="Ученики" value={kids.length} /><Stat icon={<BookOpen />} label="Уроков в библиотеке" value={lessonsAll.length} /><Stat icon={<ClipboardCheck />} label="Заданий не выполнено" value={pending} tone="yellow" /><Stat icon={<TrendingUp />} label="Средний результат" value={active ? avg + "%" : "—"} tone="mint" /></div>
 
     <div className="card p-6 mt-6 overflow-x-auto"><SectionTitle title="Мой класс" subtitle="Ученики — это профили на странице «Профили и вход»." />

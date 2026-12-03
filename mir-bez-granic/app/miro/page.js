@@ -19,7 +19,7 @@ export default function Miro() {
     setQ(""); miroAsked();
     if (profile.a11y?.audio) speak(r.text);
   }
-  return <><PageTitle eyebrow="Цифровой помощник" title="МИРО — твой помощник" description="МИРО работает прямо в браузере и ничего не отправляет в интернет: решает примеры с объяснением, рассказывает о темах уроков, подсказывает, что учить дальше, и поддерживает." />
+  return <><PageTitle photo="digital" alt="Ребёнок учится за компьютером" eyebrow="Цифровой помощник" title="МИРО — твой помощник" description="МИРО работает прямо в браузере и ничего не отправляет в интернет: решает примеры с объяснением, рассказывает о темах уроков, подсказывает, что учить дальше, и поддерживает." />
     <div className="card max-w-3xl mx-auto overflow-hidden">
       <div className="bg-gradient-to-r from-brand-600 to-lilac text-white p-5 flex items-center gap-3"><div className="text-4xl">🤖</div><div><b className="text-lg">МИРО</b><div className="text-xs text-white/80">Дружелюбный учебный помощник</div></div><span className="ml-auto rounded-full bg-white/20 px-3 py-1 text-xs">Офлайн-режим</span></div>
       <div className="p-5 h-[440px] overflow-y-auto space-y-3 bg-slate-50" aria-live="polite">

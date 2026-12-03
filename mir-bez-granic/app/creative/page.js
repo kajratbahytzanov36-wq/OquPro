@@ -31,7 +31,7 @@ export default function Creative() {
   function saveDrawing() { addWork({ type: "drawing", title: title.trim() || "Мой рисунок", data: cv.current.toDataURL("image/jpeg", 0.8) }); setTitle(""); flash("✓ Рисунок сохранён в портфолио!"); }
   function saveIdea() { addWork({ type: "idea", title: "Идея", text: idea.trim() }); setIdea(""); flash("✓ Идея сохранена в портфолио!"); }
   const flash = t => { setMsg(t); setTimeout(() => setMsg(""), 3000); };
-  return <><PageTitle eyebrow="Мастерская идей" title="Творческая мастерская" description="Рисуй, придумывай и сохраняй работы в своё портфолио." />
+  return <><PageTitle photo="paint" alt="Краски и кисть" eyebrow="Мастерская идей" title="Творческая мастерская" description="Рисуй, придумывай и сохраняй работы в своё портфолио." />
     <div className="card p-5 mb-5 bg-gradient-to-br from-amber-50 to-pink-50 flex flex-col sm:flex-row items-start sm:items-center gap-3"><div className="text-4xl">💡</div><div className="flex-1"><div className="text-xs font-bold text-amber-700 uppercase tracking-widest">Творческий вызов</div><p className="font-bold mt-1">{ch}</p></div><Btn tone="ghost" onClick={() => setCh(challenges[Math.floor(Math.random() * challenges.length)])}>Другой вызов</Btn></div>
     <div className="grid xl:grid-cols-[1fr_340px] gap-5">
       <div className="card p-5">

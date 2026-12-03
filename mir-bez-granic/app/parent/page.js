@@ -18,7 +18,7 @@ function Parent() {
     "Читайте вместе 10–15 минут в день и обсуждайте прочитанное.",
     "Делайте перерывы: 20 минут занятий — 5 минут движения.",
   ];
-  return <><PageTitle eyebrow="Семейное пространство" title="Кабинет родителя" description="Следите за успехами ребёнка и поддерживайте его дома." />
+  return <><PageTitle photo="kids-smile" alt="Улыбающиеся дети" eyebrow="Семейное пространство" title="Кабинет родителя" description="Следите за успехами ребёнка и поддерживайте его дома." />
     <ChildPicker value={child.id} onChange={setId} />
     <div className="mt-5"><StatsRow progress={pr} goal={child.weeklyGoal} /></div>
     <div className="grid lg:grid-cols-3 gap-5 mt-5">

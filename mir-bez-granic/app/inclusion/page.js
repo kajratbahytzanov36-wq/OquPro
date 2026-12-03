@@ -20,7 +20,7 @@ export default function Inclusion() {
   const { profile, setA11y } = useApp();
   const a = profile.a11y;
   const on = Object.values(a).filter(Boolean).length;
-  return <><PageTitle eyebrow="Доступность для каждого" title="Инклюзивный кабинет" description={`Настройки профиля «${profile.name}». Они сразу применяются ко всему сайту и сохраняются.`} />
+  return <><PageTitle photo="grade3" alt="Дети учатся вместе" eyebrow="Доступность для каждого" title="Инклюзивный кабинет" description={`Настройки профиля «${profile.name}». Они сразу применяются ко всему сайту и сохраняются.`} />
     <div className="grid lg:grid-cols-2 gap-5">
       <div className="card p-6 space-y-5">
         <div className="flex justify-between items-center"><h2 className="font-black text-xl">Мои настройки</h2><Pill tone={on ? "green" : "slate"}>Включено: {on}</Pill></div>
