@@ -1,0 +1,6 @@
+ "use client";
+import {useState} from "react";
+export default function Quiz({title="Проверим знания",question="Сколько будет 2 + 3?",options=["4","5","6"],correct="5",explain="2 + 3 = 5. Отличная работа!"}) {
+ const [answer,setAnswer]=useState(""); const [done,setDone]=useState(false);
+ return <div className="card p-5 md:p-7"><div className="text-xs uppercase tracking-widest text-brand-600 font-extrabold">Интерактивное задание</div><h3 className="text-xl font-black mt-2">{title}</h3><p className="mt-4 font-semibold">{question}</p><div className="grid sm:grid-cols-3 gap-3 mt-4">{options.map(o=><button key={o} onClick={()=>{setAnswer(o);setDone(false)}} className={`rounded-xl border-2 p-4 font-bold ${answer===o?"border-brand-500 bg-brand-50":"border-slate-100 hover:border-brand-200"}`}>{o}</button>)}</div><button disabled={!answer} onClick={()=>setDone(true)} className="mt-5 bg-brand-600 disabled:opacity-40 text-white rounded-xl px-5 py-3 font-bold">Проверить ответ</button>{done&&<div aria-live="polite" className={`mt-4 rounded-xl p-4 ${answer===correct?"bg-emerald-50 text-emerald-800":"bg-amber-50 text-amber-800"}`}>{answer===correct?"🎉 Верно! ":"🌱 Почти получилось. "}{explain}</div>}</div>;
+}
