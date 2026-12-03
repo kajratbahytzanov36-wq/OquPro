@@ -1,0 +1,22 @@
+# Supabase CLI конфигурациясы (жергілікті әзірлеу: `supabase start`).
+# Бұлттағы жобаға миграцияны жіберу: `supabase link --project-ref <ref>` → `supabase db push`.
+project_id = "biogenius-ai"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/login"]
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
