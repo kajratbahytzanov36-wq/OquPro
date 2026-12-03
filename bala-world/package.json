@@ -1,0 +1,11 @@
+{
+  "name": "bala-world",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BALA WORLD — 1–4 сыныптарға арналған қазақ тіліндегі цифрлық білім беру платформасы",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve@14.2.4 -l 3000 .",
+    "check": "for f in js/*.js api/*.js; do node --check \"$f\" || exit 1; done && echo 'Синтаксис: OK'"
+  }
+}

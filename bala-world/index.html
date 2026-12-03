@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BALA WORLD — Әр бала өз әлемінің зерттеушісі!</title>
+  <meta name="description" content="BALA WORLD — 1–4 сынып оқушыларына арналған қазақ тіліндегі цифрлық білім платформасы: 10 пән, 600+ интерактивті сабақ, 12 ойын және BALA BOT AI көмекшісі.">
+  <meta name="theme-color" content="#3199E8">
+  <meta property="og:title" content="BALA WORLD">
+  <meta property="og:description" content="Ойын арқылы үйрен, білім арқылы өс!">
+  <meta property="og:image" content="images/backgrounds/hero-world.jpg">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/bala-bot.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
+  <link rel="preload" as="image" href="images/backgrounds/hero-world.jpg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Баптау: AI сервері және Supabase (міндетті емес).
+       aiEndpoint: '' — демо режимі; 'api/chat' — Vercel/Netlify-дағы серверлік функция.
+       supabaseAnonKey — ашық anon кілт қана. service_role кілтін мұнда ЕШҚАШАН қоймаңыз. */
+    window.BALA_CONFIG = { aiEndpoint: '', supabaseUrl: '', supabaseAnonKey: '' };
+  </script>
+</head>
+<body>
+  <a class="skip" href="#app">Негізгі мазмұнға өту</a>
+  <header class="header" id="header"></header>
+  <main id="app" tabindex="-1">
+    <noscript><div class="wrap section"><div class="card empty"><div class="e">⚠️</div>BALA WORLD жұмыс істеуі үшін браузерде JavaScript қосулы болуы керек.</div></div></noscript>
+  </main>
+  <footer class="footer" id="footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/lesson.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/cabinets.js"></script>
+  <script src="js/bot.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
