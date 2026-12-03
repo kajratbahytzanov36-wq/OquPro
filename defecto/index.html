@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#249aaa">
+<title>DEFECTO AI</title>
+<meta name="description" content="DEFECTO AI — баланың жеке дамуын ойын арқылы қолдайтын қазақ тіліндегі цифрлық дефектологиялық платформа">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2339b7c9'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%A6%89%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand-50:#effbfc;--brand-100:#d7f4f6;--brand-200:#b3e8ee;--brand-500:#39b7c9;--brand-600:#249aaa;--brand-700:#1d7d8b;
+  --navy:#263b65;--ink:#263b65;--muted:#6b7a99;--faint:#9aa6bd;--line:#e9eef5;--bg:#f5f8fc;--card:#fff;
+  --ok-bg:#ecfdf5;--ok:#047857;--warn-bg:#fffbeb;--warn:#b45309;
+  --radius:22px;--shadow:0 12px 32px rgba(38,59,101,.06);--shadow-h:0 18px 40px rgba(38,59,101,.12);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1,h2,h3{margin:0;line-height:1.2;font-weight:900;letter-spacing:-.01em}
+p{margin:0}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--brand-500);outline-offset:2px;border-radius:10px}
+
+/* layout */
+.app{min-height:100vh;display:flex}
+.side{width:288px;flex:none;background:#fff;border-right:1px solid var(--line);height:100vh;position:sticky;top:0;padding:20px;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.logo-mark{width:48px;height:48px;border-radius:16px;background:var(--brand-500);display:grid;place-items:center;font-size:26px;box-shadow:0 8px 18px rgba(57,183,201,.35)}
+.logo b{font-size:20px;font-weight:900;display:block;line-height:1.1}
+.logo b span{color:var(--brand-500)}
+.logo small{font-size:12px;color:var(--faint)}
+.side-label{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--faint);margin:0 0 10px 4px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;font-size:14px;font-weight:700;color:var(--muted);transition:background .15s,color .15s}
+.nav a:hover{background:#f4f7fb;color:var(--ink)}
+.nav a.on{background:var(--brand-50);color:var(--brand-700)}
+.nav.mods{flex:1;overflow-y:auto;margin-top:2px;padding-right:4px}
+.nav.mods a{padding:8px 12px;font-weight:600}
+.nav.mods a .em{font-size:18px;width:22px;text-align:center}
+.nav.mods::-webkit-scrollbar{width:6px}.nav.mods::-webkit-scrollbar-thumb{background:#d7e3ee;border-radius:8px}
+.tip{background:var(--brand-50);border-radius:16px;padding:14px 16px;margin-top:16px}
+.tip b{display:flex;gap:8px;align-items:center;color:var(--brand-700);font-size:14px}
+.tip p{font-size:12px;color:var(--muted);margin-top:6px}
+
+.main{flex:1;min-width:0}
+.top{height:64px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:20}
+.top .crumb{font-size:14px;color:var(--faint);font-weight:600}
+.top .mlogo{display:none;font-weight:900;font-size:17px;align-items:center;gap:8px}
+.top .mlogo span{color:var(--brand-500)}
+.who{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);font-weight:600}
+.avatar{width:38px;height:38px;border-radius:50%;background:#fef3c7;display:grid;place-items:center;font-size:19px}
+.stars-pill{display:inline-flex;align-items:center;gap:6px;background:#fff7e0;color:#a16207;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+.page{max-width:1240px;margin:0 auto;padding:32px 32px 96px;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.bottom{display:none}
+
+/* components */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+a.card,button.card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+a.card:hover,button.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-h);border-color:var(--brand-200)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:800;font-size:15px;transition:transform .12s,background .15s,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--brand-600);color:#fff;box-shadow:0 8px 18px rgba(36,154,170,.3)}
+.btn-p:hover{background:var(--brand-700)}
+.btn-p:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn-w{background:#fff;color:var(--brand-700)}
+.btn-w:hover{background:var(--brand-50)}
+.btn-g{background:#f1f5f9;color:var(--ink)}
+.btn-g:hover{background:#e6ecf3}
+.btn-d{background:#fef2f2;color:#b91c1c}
+.eyebrow{font-size:13px;font-weight:800;color:var(--brand-600);letter-spacing:.06em}
+.lead{color:var(--muted);margin-top:8px}
+.h1{font-size:32px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--brand-600);font-weight:800;font-size:14px}
+.badge{display:inline-flex;align-items:center;font-size:12px;font-weight:800;background:var(--brand-50);color:var(--brand-700);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.badge.done{background:var(--ok-bg);color:var(--ok)}
+.badge.soon{background:#f1f5f9;color:var(--muted)}
+.ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:30px;flex:none}
+
+/* hero */
+.hero{border-radius:28px;background:linear-gradient(100deg,#e3f8fa 0%,#eef3ff 55%,#f4edff 100%);padding:44px;position:relative;overflow:hidden;min-height:300px}
+.hero-in{max-width:620px;position:relative;z-index:1}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);color:var(--brand-700);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800}
+.hero h1{font-size:48px;margin-top:20px}
+.hero h1 span{color:var(--brand-600)}
+.hero p{color:#4b5b7c;margin-top:16px;font-size:17px;max-width:540px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.owl{position:absolute;right:40px;bottom:-14px;font-size:210px;line-height:1;user-select:none;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 20px 30px rgba(38,59,101,.15))}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
+
+.stat{padding:18px}
+.stat .si{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.stat .n{font-size:28px;font-weight:900;margin-top:12px;line-height:1}
+.stat .t{font-size:13px;color:var(--faint);margin-top:6px;font-weight:600}
+
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:40px 0 16px}
+.sec-head h2{font-size:24px;margin-top:4px}
+.link{color:var(--brand-600);font-weight:800;font-size:14px}
+
+.mod{padding:20px;display:flex;flex-direction:column}
+.mod .row{display:flex;justify-content:space-between;align-items:flex-start}
+.mod .arr{color:#cbd5e1;transition:color .15s,transform .15s}
+.mod:hover .arr{color:var(--brand-600);transform:translateX(3px)}
+.mod h3{font-size:18px;font-weight:800;margin-top:16px}
+.mod p{font-size:14px;color:var(--muted);margin-top:6px;flex:1}
+.mod .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;font-weight:800;color:var(--brand-600)}
+.bar{height:8px;background:#eef2f7;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-500),var(--brand-600));border-radius:99px;transition:width .6s ease}
+.mini-bar{width:70px;height:6px}
+
+/* module page */
+.mhead{padding:32px;display:flex;gap:24px;align-items:center}
+.mhead .ico{width:76px;height:76px;font-size:42px;border-radius:22px}
+.task-card{padding:20px;display:flex;flex-direction:column}
+.task-card .row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.task-card b{font-size:16px}
+.task-card p{font-size:14px;color:var(--muted);margin-top:10px;flex:1}
+.task-card .go{margin-top:14px;color:var(--brand-600);font-weight:800;font-size:14px}
+.empty{padding:28px;color:var(--muted)}
+.tool{padding:18px;display:flex;gap:14px;align-items:center}
+.tool .ico{width:44px;height:44px;font-size:22px;border-radius:12px;background:#f4f7fb}
+
+/* task */
+.task-wrap{max-width:660px;margin:20px auto 0}
+.task{padding:36px}
+.task .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);font-weight:700}
+.task .big{font-size:64px;text-align:center;margin-top:24px;line-height:1}
+.task h1{font-size:26px;text-align:center;margin-top:18px}
+.task .q{text-align:center;color:var(--muted);margin-top:10px;font-size:18px}
+.opts{display:grid;gap:12px;margin-top:30px}
+.opt{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;border:2px solid #edf1f6;background:#fff;text-align:left;font-weight:800;font-size:17px;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:var(--brand-200)}
+.opt .k{width:30px;height:30px;border-radius:10px;background:#f1f5f9;display:grid;place-items:center;font-size:13px;color:var(--muted);flex:none}
+.opt.sel{border-color:var(--brand-500);background:var(--brand-50)}
+.opt.sel .k{background:var(--brand-500);color:#fff}
+.opt.right{border-color:#34d399;background:var(--ok-bg)}
+.opt.right .k{background:#10b981;color:#fff}
+.opt.wrong{border-color:#fbbf24;background:var(--warn-bg);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{margin-top:20px;padding:16px 18px;border-radius:16px;display:flex;gap:12px;align-items:flex-start}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.no{background:var(--warn-bg);color:var(--warn)}
+.fb b{display:block}
+.fb p{font-size:14px;margin-top:2px}
+.task .acts{display:flex;gap:12px;margin-top:26px}
+.task .acts .btn-p{flex:1}
+.note{display:flex;justify-content:center;gap:8px;align-items:center;font-size:12px;color:var(--faint);margin-top:16px;font-weight:600}
+.burst{position:fixed;pointer-events:none;font-size:26px;z-index:99;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
+/* development */
+.dim{margin-top:18px}
+.dim .l{display:flex;justify-content:space-between;font-size:14px;font-weight:800;margin-bottom:8px}
+.dim .l span{color:var(--faint);font-weight:700}
+.hist{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hist:last-child{border-bottom:0}
+.hist .ok{color:var(--ok);font-weight:800}.hist .no{color:var(--warn);font-weight:800}
+.hist small{color:var(--faint);display:block;font-size:12px}
+
+/* cabinet */
+.role{padding:18px;text-align:left;width:100%}
+.role .e{font-size:32px}
+.role b{display:block;margin-top:10px}
+.role small{display:block;color:var(--faint);font-size:12px;margin-top:2px}
+.role.on{box-shadow:0 0 0 2px var(--brand-500),var(--shadow)}
+.panel{padding:28px;margin-top:20px}
+.panel-h{display:flex;align-items:center;gap:14px}
+.box{background:#f6f9fc;border-radius:16px;padding:16px}
+.box .n{font-size:26px;font-weight:900;margin-top:6px;line-height:1.1}
+.box .t{font-size:12px;color:var(--faint);font-weight:700}
+.warn{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--warn);background:var(--warn-bg);border-radius:14px;padding:12px 14px;margin-top:20px}
+.field{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.field input{flex:1;min-width:180px;border:2px solid #edf1f6;border-radius:14px;padding:12px 14px;font-weight:700;outline:none;background:#fff}
+.field input:focus{border-color:var(--brand-500)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;z-index:100;animation:fade .2s}
+
+/* responsive */
+@media (max-width:1180px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.owl{font-size:160px}}
+@media (max-width:900px){
+  .side{display:none}
+  .top{padding:0 16px}.top .crumb{display:none}.top .mlogo{display:flex}
+  .who .hi{display:none}
+  .page{padding:20px 16px 110px}
+  .bottom{display:flex;position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:30}
+  .bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:var(--faint);padding:6px 8px;border-radius:12px;flex:1;text-align:center}
+  .bottom a svg.i{width:21px;height:21px}
+  .bottom a.on{color:var(--brand-600);background:var(--brand-50)}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding:28px 22px 150px;min-height:0}
+  .hero h1{font-size:32px}
+  .hero p{font-size:15px}
+  .owl{font-size:130px;right:18px}
+}
+@media (max-width:640px){
+  .g2,.g3{grid-template-columns:minmax(0,1fr)}
+  .h1{font-size:26px}
+  .mhead{padding:22px;flex-direction:column;align-items:flex-start;gap:14px}
+  .task{padding:22px}
+  .task .big{font-size:52px}
+  .task h1{font-size:22px}
+  .opt{font-size:16px;padding:14px}
+  .panel{padding:20px}
+  .sec-head h2{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+"use strict";
+/* ---------- DATA ---------- */
+const MODULES=[
+{id:1,title:"Сөйлеу әлемі",slug:"speech",desc:"Сөздік қор, сөйлем және байланыстырып сөйлеу",icon:"💬",color:"#fff1f2",dim:"speech",tasks:["Суретті ата","Сөйлем құрастыр","Сурет бойынша әңгіме"]},
+{id:2,title:"Фонематикалық есту",slug:"phonemic",desc:"Дыбысты есту және ажырату",icon:"👂",color:"#f0f9ff",dim:"speech",tasks:["Бірінші дыбысты тап","Дыбысты ажырат","Буынға бөл"]},
+{id:3,title:"Ақылды ойлау",slug:"cognitive",desc:"Логика, зейін және есте сақтау",icon:"🧠",color:"#f5f3ff",dim:"cog",tasks:["Артық затты тап","Жұбын тап","Ретін анықта"]},
+{id:4,title:"Сенсорлық әлем",slug:"sensory",desc:"Түс, пішін, көлем және кеңістік",icon:"🌈",color:"#fffbeb",dim:"sens",tasks:["Түсті таңда","Пішінді тап","Үлкенін анықта"]},
+{id:5,title:"Моторика PRO",slug:"motor",desc:"Ұсақ және ірі моториканы қолдау",icon:"🖐️",color:"#ecfdf5",dim:"motor",tasks:["Сызық бойымен жүргіз","Қимылды қайтала","Затты орналастыр"]},
+{id:6,title:"Эмоция әлемі",slug:"emotion",desc:"Эмоцияны тану және білдіру",icon:"😊",color:"#fdf2f8",dim:"emo",tasks:["Көңіл күйді тап","Эмоцияны сәйкестендір","Жағдаятты түсін"]},
+{id:7,title:"Әлеуметтік дағдылар",slug:"social",desc:"Қарым-қатынас және күнделікті жағдаяттар",icon:"🤝",color:"#eff6ff",dim:"soc",tasks:["Амандасу","Көмек сұрау","Кезек күту"]},
+{id:8,title:"Визуалды көмекші",slug:"visual",desc:"Суретті карточкалар және күн тәртібі",icon:"🗂️",color:"#fff7ed",dim:"sens",tasks:["Күн тәртібін ретте","Суретті таңда","Әрекеттер тізбегі"]},
+{id:9,title:"Математикалық дайындық",slug:"math",desc:"Санау, сандар және пішіндер",icon:"🔢",color:"#ecfeff",dim:"cog",tasks:["Заттарды сана","Санды таңда","Пішіндерді сана"]},
+{id:10,title:"Оқу мен жазуға дайындық",slug:"literacy",desc:"Әріп, буын және графомоторика",icon:"📚",color:"#eef2ff",dim:"speech",tasks:["Әріпті таны","Буын құрастыр","Сөзді таңда"]},
+{id:11,title:"Интерактивті ойындар",slug:"games",desc:"Пазл, жұп табу және есте сақтау",icon:"🧩",color:"#fdf4ff",dim:"cog",tasks:["Жұбын тап","Есте сақтау","Суретті құрастыр"]},
+{id:12,title:"DEFI AI көмекші",slug:"ai",desc:"Педагогке жаттығу мен сабақ жобасын ұсыну",icon:"🤖",color:"#f0fdfa",tool:true,tasks:["Жаттығу ұсыну","Нұсқаулықты жеңілдету","Сабақ жоспары"]},
+{id:13,title:"Жеке даму картасы",slug:"development",desc:"Жеке мақсаттар мен педагогикалық бақылау",icon:"📈",color:"#f7fee7",tool:true,tasks:["Даму мақсатын белгіле","Бақылау жазбасын қос","Динамиканы қара"]},
+{id:14,title:"Ата-ана кабинеті",slug:"parent",desc:"Үй жаттығулары және жетістіктер",icon:"🏡",color:"#fefce8",tool:true,tasks:["Үй жаттығуын қара","Жетістікті қара","Кері байланыс"]},
+{id:15,title:"Дефектолог кабинеті",slug:"specialist",desc:"Оқушы, сабақ және тапсырмаларды басқару",icon:"👩‍🏫",color:"#f1f5f9",tool:true,tasks:["Бала профилін ашу","Сабақ жоспары","Нәтижені бақылау"]}
+];
+const TASKS=[
+{id:"sp1",m:"speech",title:"Суретті ата",pic:"🍎",q:"Қай суретте алма бейнеленген?",o:["🍎 Алма","🚗 Көлік","🐱 Мысық"],a:"🍎 Алма",hint:"Алма — жеміс.",age:"Мектепке дейінгі",level:"Жеңіл"},
+{id:"sp2",m:"speech",title:"Сөйлем құрастыр",pic:"📖",q:"«Бала ...» сөйлемін толықтыр.",o:["кітап оқиды","ұшады аспан","жасыл дөңгелек"],a:"кітап оқиды",hint:"Бала кітап оқи алады.",age:"1–4 сынып",level:"Орташа"},
+{id:"sp3",m:"speech",title:"Сурет бойынша әңгіме",pic:"🐶⚽",q:"Күшік доппен не істеп жүр?",o:["Ойнап жүр","Ұйықтап жатыр","Тамақ ішіп отыр"],a:"Ойнап жүр",hint:"Суретке қара: күшік допты қуып жүр.",age:"Мектепке дейінгі",level:"Орташа"},
+{id:"ph1",m:"phonemic",title:"Бірінші дыбысты тап",pic:"👩",q:"«Ана» сөзінің бірінші дыбысы қандай?",o:["А","М","Н"],a:"А",hint:"Сөзді баяу айтып көр.",age:"Мектепке дейінгі",level:"Жеңіл"},
+{id:"ph2",m:"phonemic",title:"Дыбысты ажырат",pic:"🔊",q:"Қай сөз «С» дыбысынан басталады?",o:["Сағат","Мысық","Терезе"],a:"Сағат",hint:"Сөздің басын баяу айт: С-а-ғат.",age:"Мектепке дейінгі",level:"Жеңіл"},
+{id:"co1",m:"cognitive",title:"Артық затты тап",pic:"🤔",q:"Қайсысы жеміс емес?",o:["🍐 Алмұрт","🍌 Банан","🚲 Велосипед"],a:"🚲 Велосипед",hint:"Қалған екеуін жеуге болады.",age:"Мектепке дейінгі",level:"Жеңіл"},
+{id:"co2",m:"cognitive",title:"Ретін анықта",pic:"🔴🔵🔴🔵",q:"Тізбекті жалғастыр: 🔴 🔵 🔴 🔵 … келесісі қандай?",o:["🔴","🟢","🟡"],a:"🔴",hint:"Түстер кезекпен қайталанады.",age:"Мектепке дейінгі",level:"Орташа"},
+{id:"se1",m:"sensory",title:"Түсті таңда",pic:"🎨",q:"Сары түсті затты таңда.",o:["☀️ Күн","🌿 Жапырақ","🌊 Су"],a:"☀️ Күн",hint:"Күн көбіне сары түспен беріледі.",age:"Мектепке дейінгі",level:"Жеңіл"},
+{id:"se2",m:"sensory",title:"Пішінді тап",pic:"⚪",q:"Қайсысы дөңгелек пішінді?",o:["⚽ Доп","📦 Қорап","📐 Сызғыш"],a:"⚽ Доп",hint:"Дөңгелек заттың бұрышы болмайды.",age:"Мектепке дейінгі",level:"Жеңіл"},
+{id:"mo1",m:"motor",title:"Қимылды таңда",pic:"🫧",q:"Қолды жууға қай әрекет қажет?",o:["🧼 Қолды сабындау","😴 Ұйықтау","📺 Теледидар көру"],a:"🧼 Қолды сабындау",hint:"Тазалық үшін сабын қолданамыз.",age:"Мектепке дейінгі",level:"Жеңіл"},
+{id:"mo2",m:"motor",title:"Затты қолдан",pic:"🥄",q:"Қасықпен не істейміз?",o:["🥣 Ботқа жейміз","✏️ Сурет саламыз","👟 Аяқ киім киеміз"],a:"🥣 Ботқа жейміз",hint:"Қасық тамақ ішуге арналған.",age:"Мектепке дейінгі",level:"Жеңіл"},
+{id:"em1",m:"emotion",title:"Көңіл күйді тап",pic:"😊",q:"Бұл қандай көңіл күй?",o:["Қуаныш","Реніш","Қорқыныш"],a:"Қуаныш",hint:"Жымиған жүз қуанышты білдіреді.",age:"Мектепке дейінгі",level:"Жеңіл"},
+{id:"em2",m:"emotion",title:"Жағдаятты түсін",pic:"😢",q:"Досың жылап тұр. Ол қандай күйде?",o:["Мұң","Қуаныш","Таңғалу"],a:"Мұң",hint:"Көз жасы мұңды білдіреді.",age:"Мектепке дейінгі",level:"Жеңіл"},
+{id:"so1",m:"social",title:"Қалай амандасамыз?",pic:"👋",q:"Таңертең кездескенде не дейміз?",o:["Қайырлы таң!","Сау бол!","Кешіріңіз."],a:"Қайырлы таң!",hint:"Кездескенде сәлемдесеміз.",age:"Мектепке дейінгі",level:"Жеңіл"},
+{id:"so2",m:"social",title:"Көмек сұрау",pic:"🙋",q:"Сөредегі затқа қолың жетпей тұр. Не дейсің?",o:["Көмектесіп жібересіз бе?","Бер маған!","Ештеңе демеймін"],a:"Көмектесіп жібересіз бе?",hint:"Сыпайы сөйлейміз: «өтінемін», «көмектесіңізші».",age:"1–4 сынып",level:"Орташа"},
+{id:"vi1",m:"visual",title:"Күн тәртібі",pic:"🌅",q:"Таңертең оянған соң не істейміз?",o:["Бет-қол жуамыз","Ұйықтаймыз","Түнгі серуенге шығамыз"],a:"Бет-қол жуамыз",hint:"Күнді тазалықтан бастаймыз.",age:"Мектепке дейінгі",level:"Жеңіл"},
+{id:"vi2",m:"visual",title:"Әрекеттер тізбегі",pic:"🍽️",q:"Тамақ ішер алдында не істейміз?",o:["🧼 Қол жуамыз","🛏️ Ұйықтаймыз","🎒 Сөмке жинаймыз"],a:"🧼 Қол жуамыз",hint:"Таза қолмен тамақтанамыз.",age:"Мектепке дейінгі",level:"Жеңіл"},
+{id:"ma1",m:"math",title:"Заттарды сана",pic:"🍓🍓🍓",q:"Неше құлпынай бар?",o:["2","3","4"],a:"3",hint:"Әр құлпынайды бір рет сана.",age:"Мектепке дейінгі",level:"Жеңіл"},
+{id:"ma2",m:"math",title:"Санды таңда",pic:"🔢",q:"Қай сан ең үлкен?",o:["5","2","8"],a:"8",hint:"1-ден бастап санап көр: қайсысына ең соңында жетесің?",age:"Мектепке дейінгі",level:"Орташа"},
+{id:"li1",m:"literacy",title:"Әріпті таны",pic:"🔤",q:"«А» әрпінен басталатын сөзді таңда.",o:["Аю","Доп","Күн"],a:"Аю",hint:"А-ю деп айтып көр.",age:"1–4 сынып",level:"Жеңіл"},
+{id:"li2",m:"literacy",title:"Буын құрастыр",pic:"🧱",q:"«Ба» + «ла» = ?",o:["Бала","Бақа","Дала"],a:"Бала",hint:"Буындарды қосып айт: ба-ла.",age:"1–4 сынып",level:"Жеңіл"},
+{id:"ga1",m:"games",title:"Жұбын тап",pic:"🧩",q:"Қайсысы бір-біріне сәйкес келеді?",o:["🔑 — 🔒","🍎 — 🚀","🐟 — 📚"],a:"🔑 — 🔒",hint:"Кілт пен құлып бірге қолданылады.",age:"Мектепке дейінгі",level:"Орташа"},
+{id:"ga2",m:"games",title:"Мекенін тап",pic:"🌊",q:"Қай жануар суда жүзеді?",o:["🐟 Балық","🐄 Сиыр","🐔 Тауық"],a:"🐟 Балық",hint:"Оның қанаты мен құйрығы суда жүзуге көмектеседі.",age:"Мектепке дейінгі",level:"Жеңіл"}
+];
+const DIMS=[{k:"speech",n:"Сөйлеу"},{k:"cog",n:"Танымдық қабілет"},{k:"sens",n:"Сенсорика"},{k:"motor",n:"Моторика"},{k:"emo",n:"Эмоциялық даму"},{k:"soc",n:"Әлеуметтік дағдылар"}];
+const ROLES=[{id:"ADMIN",name:"Әкімші",desc:"Платформаны басқару",icon:"🛡️"},{id:"SPECIALIST",name:"Дефектолог",desc:"Балалар мен сабақтарды басқару",icon:"👩‍🏫"},{id:"PARENT",name:"Ата-ана",desc:"Баланың жетістігін бақылау",icon:"👨‍👩‍👧"},{id:"CHILD",name:"Бала",desc:"Ойындар мен тапсырмалар",icon:"🧒"}];
+const TIPS=["Әр кішкентай қадам — үлкен жетістік!","Баланы нәтиже үшін емес, талпынысы үшін мадақтаңыз.","Қысқа, бірақ күнделікті жаттығу — ең тиімді жол.","Тапсырманы ойынға айналдырсаңыз, қызығушылық артады.","Бір нұсқаулықты бір рет, анық әрі баяу айтыңыз."];
+
+/* ---------- STORAGE (safe) ---------- */
+const KEY="defecto-ai-demo";
+const DEF=()=>({role:"SPECIALIST",name:"",attempts:[]});
+let mem=null;
+function load(){if(mem)return mem;try{const r=localStorage.getItem(KEY);mem=Object.assign(DEF(),r?JSON.parse(r):{})}catch(e){mem=DEF()}if(!Array.isArray(mem.attempts))mem.attempts=[];return mem}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}}
+
+/* ---------- HELPERS ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P={
+home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+chart:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m7 15 4-4 3 3 6-6"/>',
+book:'<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>',
+spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M21 5h-4"/>',
+arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+left:'<path d="M19 12H5M11 18l-6-6 6-6"/>',
+refresh:'<path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/>',
+star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>'
+};
+const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24" ${s?`style="width:${s}px;height:${s}px"`:""} aria-hidden="true">${P[n]}</svg>`;
+const pad=n=>String(n).padStart(2,"0");
+const modBy=s=>MODULES.find(m=>m.slug===s);
+const tasksOf=s=>TASKS.filter(t=>t.m===s);
+function solved(){const st=load();return new Set(st.attempts.filter(a=>a.correct).map(a=>a.taskId))}
+function stars(){return solved().size}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+/* ---------- SHELL ---------- */
+const NAV=[{h:"#/",l:"Басты бет",i:"home"},{h:"#/cabinet",l:"Жеке кабинет",i:"users"},{h:"#/development",l:"Даму картасы",i:"chart"},{h:"#/modules",l:"Барлық бөлім",i:"book"}];
+function shell(body,active,crumb){
+  const st=load();const role=ROLES.find(r=>r.id===st.role)||ROLES[1];
+  const tip=TIPS[new Date().getDate()%TIPS.length];
+  return `<div class="app">
+  <aside class="side">
+    <a href="#/" class="logo"><div class="logo-mark">🦉</div><div><b>DEFECTO <span>AI</span></b><small>Әр баланың әлемі</small></div></a>
+    <div class="side-label">НЕГІЗГІ МӘЗІР</div>
+    <nav class="nav">${NAV.map(n=>`<a href="${n.h}" class="${active===n.h?"on":""}">${ic(n.i)}${n.l}</a>`).join("")}</nav>
+    <div class="side-label" style="margin-top:24px">ДАМУ БӨЛІМДЕРІ</div>
+    <nav class="nav mods">${MODULES.map(m=>`<a href="#/modules/${m.slug}" class="${active==="m:"+m.slug?"on":""}"><span class="em">${m.icon}</span><span>${m.title}</span></a>`).join("")}</nav>
+    <div class="tip"><b>${ic("spark",17)} ДЕФИ кеңесі</b><p>${tip}</p></div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <a href="#/" class="mlogo">🦉 DEFECTO <span>AI</span></a>
+      <div class="crumb">${crumb||"Цифрлық даму кеңістігі"}</div>
+      <div class="who"><span class="stars-pill" title="Жиналған жұлдыз">⭐ ${stars()}</span><span class="hi">Қош келдіңіз${st.name?", "+esc(st.name):""}!</span><a href="#/cabinet" class="avatar" title="${role.name}">${role.icon}</a></div>
+    </header>
+    <div class="page">${body}</div>
+    <nav class="bottom">${NAV.map(n=>`<a href="${n.h}" class="${active===n.h?"on":""}">${ic(n.i)}${n.l}</a>`).join("")}</nav>
+  </main></div>`;
+}
+
+/* ---------- VIEWS ---------- */
+function modCard(m,done){
+  const ts=tasksOf(m.slug);const d=ts.filter(t=>done.has(t.id)).length;
+  const foot=m.tool?`<span>Педагог құралы</span>`:`<span>${ts.length} тапсырма</span><span style="display:flex;align-items:center;gap:8px;color:var(--faint)">${d}/${ts.length}<span class="bar mini-bar"><i style="width:${ts.length?d/ts.length*100:0}%"></i></span></span>`;
+  return `<a href="#/modules/${m.slug}" class="card mod"><div class="row"><div class="ico" style="background:${m.color}">${m.icon}</div><span class="arr">${ic("arrow",20)}</span></div><h3>${pad(m.id)}. ${m.title}</h3><p>${m.desc}</p><div class="foot">${foot}</div></a>`;
+}
+function vHome(){
+  const done=solved();
+  const stats=[{n:"15",t:"Даму бағыты",i:"book",c:"#f0f9ff",k:"#0284c7"},{n:"4",t:"Қолданушы рөлі",i:"users",c:"#f5f3ff",k:"#7c3aed"},{n:"6D",t:"Авторлық әдістеме",i:"star",c:"#fffbeb",k:"#d97706"},{n:done.size+"/"+TASKS.length,t:"Орындалған тапсырма",i:"trophy",c:"#ecfdf5",k:"#059669"}];
+  return shell(`
+  <section class="hero">
+    <span class="blob" style="width:220px;height:220px;background:#c7f0f5;right:180px;top:-60px"></span>
+    <span class="blob" style="width:160px;height:160px;background:#e4d9ff;right:-40px;top:40px"></span>
+    <div class="hero-in">
+      <span class="chip">${ic("spark",14)} Жеке даму және ойын арқылы үйрену</span>
+      <h1>Әр баланың мүмкіндігі — <span>ерекше әлем!</span></h1>
+      <p>Сөйлеу, ойлау, сенсорика және әлеуметтік дағдыларды ойын арқылы қолдайтын цифрлық кеңістік.</p>
+      <div class="acts"><a href="#/modules" class="btn btn-p">Оқуды бастау ${ic("arrow",17)}</a><a href="#/cabinet" class="btn btn-w">Жеке кабинет</a></div>
+    </div>
+    <div class="owl" aria-hidden="true">🦉</div>
+  </section>
+  <div class="grid g4" style="margin-top:24px">${stats.map(x=>`<div class="card stat"><div class="si" style="background:${x.c};color:${x.k}">${ic(x.i,20)}</div><div class="n">${x.n}</div><div class="t">${x.t}</div></div>`).join("")}</div>
+  <div class="sec-head"><div><div class="eyebrow">ОҚУ КЕҢІСТІГІ</div><h2>Даму бөлімдері</h2></div><a href="#/modules" class="link">Барлығын көру →</a></div>
+  <div class="grid g3">${MODULES.map(m=>modCard(m,done)).join("")}</div>`,"#/");
+}
+function vModules(){
+  const done=solved();
+  return shell(`<h1 class="h1">Даму бөлімдері</h1><p class="lead">Баланың жеке қажеттілігіне сай бағытты таңдаңыз.</p>
+  <div class="grid g3" style="margin-top:24px">${MODULES.map(m=>modCard(m,done)).join("")}</div>`,"#/modules","Барлық бөлім");
+}
+function vModule(slug){
+  const m=modBy(slug);if(!m)return vNotFound();
+  const done=solved();const list=tasksOf(slug);
+  let body;
+  if(list.length){
+    body=`<div class="grid g2">${list.map(t=>`<a href="#/task/${t.id}" class="card task-card"><div class="row"><b>${t.title}</b><span class="badge ${done.has(t.id)?"done":""}">${done.has(t.id)?"✓ Орындалды":t.level}</span></div><p>${esc(t.q)}</p><div class="go">${done.has(t.id)?"Қайта орындау →":"Орындау →"}</div></a>`).join("")}</div>`;
+  }else{
+    const link=slug==="development"?"#/development":"#/cabinet";
+    body=`<div class="card empty">Бұл бөлім — педагог пен ата-анаға арналған құрал. Төмендегі мүмкіндіктер келесі кезеңде толық іске қосылады. Қазір демо нұсқасын <a class="link" href="${link}">${slug==="development"?"Даму картасынан":"Жеке кабинеттен"}</a> көруге болады.</div>
+    <div class="grid g3" style="margin-top:16px">${m.tasks.map((t,i)=>`<div class="card tool"><div class="ico">${["✨","📝","📊"][i%3]}</div><div style="flex:1"><b>${t}</b></div><span class="badge soon">Жақында</span></div>`).join("")}</div>`;
+  }
+  return shell(`<a href="#/modules" class="back">${ic("left",16)} Барлық бөлім</a>
+  <div class="card mhead" style="margin-top:16px"><div class="ico" style="background:${m.color}">${m.icon}</div><div><div class="eyebrow">БӨЛІМ ${pad(m.id)}</div><h1 class="h1" style="margin-top:4px">${m.title}</h1><p class="lead">${m.desc}</p></div></div>
+  <div class="sec-head" style="margin-top:32px"><h2>${list.length?"Тапсырмалар":"Мүмкіндіктер"}</h2>${list.length?`<span class="badge">${list.filter(t=>done.has(t.id)).length} / ${list.length} орындалды</span>`:""}</div>
+  ${body}`,"m:"+slug,m.title);
+}
+let cur=null;
+function vTask(id){
+  const t=TASKS.find(x=>x.id===id);cur=null;
+  if(!t)return shell(`<div class="card empty">Тапсырма табылмады. <a class="link" href="#/modules">Бөлімдерге оралу →</a></div>`,"");
+  cur={t,opts:shuffle(t.o),sel:null,res:null};
+  return shell(`<a href="#/modules/${t.m}" class="back">${ic("left",16)} ${modBy(t.m).title}</a><div class="task-wrap" id="task"></div>`,"m:"+t.m,t.title);
+}
+function drawTask(){
+  const {t,opts,sel,res}=cur;const box=$("#task");if(!box)return;
+  const list=tasksOf(t.m);const next=list[list.indexOf(t)+1];
+  const K="АӘБВ";
+  box.innerHTML=`<div class="card task">
+    <div class="meta"><span>${t.age}</span><span>${t.level} деңгей</span></div>
+    <div class="big" aria-hidden="true">${t.pic||"🦉"}</div>
+    <h1>${t.title}</h1><p class="q">${esc(t.q)}</p>
+    <div class="opts" role="radiogroup" aria-label="Жауап нұсқалары">${opts.map((o,i)=>{
+      let c="";if(sel===o)c=res===true?"right":res===false?"wrong":"sel";
+      return `<button class="opt ${c}" role="radio" aria-checked="${sel===o}" data-o="${i}"><span class="k">${K[i]}</span>${esc(o)}</button>`}).join("")}</div>
+    ${res!==null?`<div class="fb ${res?"ok":"no"}">${ic(res?"check":"info",22)}<div><b>${res?"Жарайсың! Дұрыс жауап!":"Қайта байқап көр!"}</b><p>${res?"Сен өте жақсы орындадың! +1 ⭐":esc(t.hint)}</p></div></div>`:""}
+    <div class="acts">
+      ${res===true
+        ?(next?`<a href="#/task/${next.id}" class="btn btn-p">Келесі тапсырма ${ic("arrow",17)}</a>`:`<a href="#/development" class="btn btn-p">Нәтижені көру ${ic("arrow",17)}</a>`)
+        :`<button class="btn btn-p" id="chk" ${sel===null?"disabled":""}>Жауапты тексеру</button>`}
+      <button class="btn btn-g" id="rst" title="Қайта бастау" aria-label="Қайта бастау">${ic("refresh")}</button>
+    </div>
+  </div>
+  <div class="note">${ic("spark",14)} Әр қадам — жетістік!</div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(cur.res===true)return;cur.sel=opts[+b.dataset.o];cur.res=null;drawTask()});
+  const chk=$("#chk");if(chk)chk.onclick=check;
+  $("#rst").onclick=()=>{cur.opts=shuffle(t.o);cur.sel=null;cur.res=null;drawTask()};
+}
+function check(){
+  const ok=cur.sel===cur.t.a;cur.res=ok;
+  const st=load();st.attempts.push({taskId:cur.t.id,correct:ok,score:ok?10:0,at:new Date().toISOString()});save();
+  drawTask();
+  const pill=document.querySelector(".stars-pill");if(pill)pill.textContent="⭐ "+stars();
+  if(ok)burst();
+}
+function burst(){
+  const r=($(".opt.right")||document.body).getBoundingClientRect();
+  for(let i=0;i<14;i++){const s=document.createElement("span");s.className="burst";s.textContent=["⭐","✨","🎉","💫"][i%4];
+    s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+r.height/2)+"px";
+    const a=Math.random()*Math.PI*2,d=80+Math.random()*120;
+    s.style.setProperty("--x",Math.cos(a)*d+"px");s.style.setProperty("--y",Math.sin(a)*d-60+"px");s.style.setProperty("--r",(Math.random()*360)+"deg");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}
+}
+function vDev(){
+  const at=load().attempts;const total=at.length;const correct=at.filter(a=>a.correct).length;
+  const dimVal={};DIMS.forEach(d=>{const ts=TASKS.filter(t=>modBy(t.m).dim===d.k);const s=solved();const n=ts.filter(t=>s.has(t.id)).length;dimVal[d.k]={n,all:ts.length,v:ts.length?Math.round(n/ts.length*100):0}});
+  const fmt=iso=>{try{return new Date(iso).toLocaleString("kk-KZ",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
+  return shell(`<h1 class="h1">Жеке даму картасы</h1><p class="lead">Орындалған тапсырмалар бойынша демо көрсеткіштер.</p>
+  <div class="grid g3" style="margin-top:24px">${[{n:total,t:"Әрекет саны",i:"chart"},{n:correct,t:"Дұрыс жауап",i:"check"},{n:total?Math.round(correct/total*100)+"%":"—",t:"Дұрыс орындау үлесі",i:"trophy"}].map(x=>`<div class="card stat"><div class="si" style="background:var(--brand-50);color:var(--brand-600)">${ic(x.i,20)}</div><div class="n">${x.n}</div><div class="t">${x.t}</div></div>`).join("")}</div>
+  <div class="card panel"><h2 style="font-size:20px">6D даму бағыттары</h2><p class="lead" style="font-size:14px">Бұл бағыттар педагогикалық бақылауға арналған. Көрсеткіштер диагноз болып саналмайды.</p>
+    ${DIMS.map(d=>{const x=dimVal[d.k];return `<div class="dim"><div class="l">${d.n}<span>${x.n?`${x.n}/${x.all} тапсырма · ${x.v}%`:"Бақылау қажет"}</span></div><div class="bar"><i style="width:${x.v}%"></i></div></div>`}).join("")}
+  </div>
+  <div class="card panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="font-size:18px">Соңғы тапсырмалар</h2>${total?`<button class="btn btn-g" id="reset" style="padding:9px 14px;font-size:13px">${ic("trash",16)} Нәтижені тазалау</button>`:""}</div>
+    <div style="margin-top:8px">${total?at.slice(-8).reverse().map(a=>{const t=TASKS.find(x=>x.id===a.taskId);const m=t&&modBy(t.m);return `<div class="hist"><div><span>${m?m.icon+" ":""}${t?t.title:esc(a.taskId)}</span><small>${fmt(a.at)}</small></div><span class="${a.correct?"ok":"no"}">${a.correct?"Дұрыс · +10 ұпай":"Қайталап көру"}</span></div>`}).join(""):`<p class="lead" style="font-size:14px">Әзірге тапсырма орындалмаған. Ойын орындаған соң нәтижелер осында көрінеді. <a class="link" href="#/modules">Бастау →</a></p>`}</div>
+  </div>`,"#/development","Даму картасы");
+}
+function bindDev(){
+  const b=$("#reset");if(!b)return;let armed=false;
+  b.onclick=()=>{if(!armed){armed=true;b.className="btn btn-d";b.style.cssText="padding:9px 14px;font-size:13px";b.innerHTML=ic("trash",16)+" Растау: бәрін өшіру";setTimeout(()=>{if(armed&&document.body.contains(b)){armed=false;b.className="btn btn-g";b.innerHTML=ic("trash",16)+" Нәтижені тазалау"}},4000);return}
+    load().attempts=[];save();toast("Нәтижелер тазаланды");render()};
+}
+function vCabinet(){
+  const st=load();const role=ROLES.find(r=>r.id===st.role)||ROLES[1];const s=stars();
+  const extra={ADMIN:"Платформа баптаулары, қолданушылар мен рөлдерді басқару.",SPECIALIST:"Балалардың профилі, сабақ жоспары және тапсырмалар нәтижесі.",PARENT:"Үй жаттығулары, баланың жетістіктері және маманмен кері байланыс.",CHILD:"Ойындар, тапсырмалар және жиналған жұлдыздар."}[role.id];
+  return shell(`<h1 class="h1">Жеке кабинет</h1><p class="lead">Демо нұсқада қолданушы рөлін ауыстырып, әр кабинетті көруге болады.</p>
+  <div class="grid g4" style="margin-top:24px">${ROLES.map(r=>`<button class="card role ${r.id===role.id?"on":""}" data-role="${r.id}" aria-pressed="${r.id===role.id}"><div class="e">${r.icon}</div><b>${r.name}</b><small>${r.desc}</small></button>`).join("")}</div>
+  <div class="card panel">
+    <div class="panel-h"><div class="ico" style="background:var(--brand-50)">${role.icon}</div><div><div class="eyebrow">БЕЛСЕНДІ РӨЛ</div><h2 style="font-size:22px">${role.name}</h2><p class="lead" style="margin-top:2px;font-size:14px">${extra}</p></div></div>
+    <div class="grid g3" style="margin-top:22px">${[{i:"users",n:"1",t:"Демо профиль"},{i:"book",n:TASKS.length,t:"Үлгі тапсырма"},{i:"star",n:s,t:"Жиналған жұлдыз"}].map(x=>`<div class="box"><span style="color:var(--brand-600)">${ic(x.i)}</span><div class="n">${x.n}</div><div class="t">${x.t}</div></div>`).join("")}</div>
+    <form class="field" id="nf"><input id="nm" maxlength="30" placeholder="Есіміңіз (міндетті емес)" value="${esc(st.name||"")}" aria-label="Есіміңіз"><button class="btn btn-p" type="submit">Сақтау</button></form>
+    <div class="warn">${ic("shield",18)}<span>Бұл — интерфейсті көрсетуге арналған демо рөл ауыстырғыш. Балалардың нақты деректерін енгізбеңіз. Нақты пайдаланушылар үшін Supabase Auth және серверлік рөл тексеруі қосылуы керек.</span></div>
+  </div>`,"#/cabinet","Жеке кабинет");
+}
+function bindCabinet(){
+  document.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>{load().role=b.dataset.role;save();render()});
+  $("#nf").onsubmit=e=>{e.preventDefault();load().name=$("#nm").value.trim();save();render();toast("Сақталды")};
+}
+function vNotFound(){return shell(`<div class="card empty"><h2 style="font-size:22px;color:var(--ink)">Бет табылмады</h2><p style="margin-top:8px">Сілтеме дұрыс емес болуы мүмкін. <a class="link" href="#/">Басты бетке оралу →</a></p></div>`,"")}
+
+/* ---------- ROUTER ---------- */
+function render(){
+  const h=(location.hash||"#/").replace(/^#/,"")||"/";const p=h.split("/").filter(Boolean);
+  let html;
+  if(!p.length)html=vHome();
+  else if(p[0]==="modules"&&!p[1])html=vModules();
+  else if(p[0]==="modules")html=vModule(p[1]);
+  else if(p[0]==="task")html=vTask(p[1]);
+  else if(p[0]==="development")html=vDev();
+  else if(p[0]==="cabinet")html=vCabinet();
+  else html=vNotFound();
+  $("#app").innerHTML=html;
+  if(p[0]==="task"&&cur&&TASKS.includes(cur.t))drawTask();
+  if(p[0]==="development")bindDev();
+  if(p[0]==="cabinet")bindCabinet();
+  const m=p[0]==="modules"&&p[1]?modBy(p[1]):null;
+  document.title=(m?m.title+" · ":p[0]==="task"&&cur&&TASKS.includes(cur.t)?cur.t.title+" · ":"")+"DEFECTO AI";
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>
