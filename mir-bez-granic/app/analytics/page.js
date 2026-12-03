@@ -1,1 +1,11 @@
-import {PageTitle} from "@/components/UI"; export default function Analytics(){const bars=[["Математика",82],["Русский язык",74],["Чтение",91],["Познание мира",68],["Цифровая грамотность",77]];return <><PageTitle eyebrow="Мониторинг" title="Аналитика обучения" description="Демонстрационный обзор динамики выполнения учебных заданий."/><div className="grid lg:grid-cols-3 gap-4"><div className="card p-5"><div className="text-sm text-slate-500">Выполнение заданий</div><div className="text-4xl font-black mt-2">82%</div><div className="text-xs text-emerald-600 mt-2">+6% к прошлому периоду</div></div><div className="card p-5"><div className="text-sm text-slate-500">Активность</div><div className="text-4xl font-black mt-2">4,5 ч</div><div className="text-xs text-slate-400 mt-2">За учебную неделю</div></div><div className="card p-5"><div className="text-sm text-slate-500">Завершённые темы</div><div className="text-4xl font-black mt-2">18</div><div className="text-xs text-slate-400 mt-2">В демонстрационном профиле</div></div></div><div className="card p-6 mt-5"><h2 className="font-black text-xl">Результаты по предметам</h2><div className="space-y-5 mt-6">{bars.map(([name,v])=><div key={name}><div className="flex justify-between text-sm mb-2"><b>{name}</b><span>{v}%</span></div><div className="h-3 rounded-full bg-slate-100 overflow-hidden"><div className="h-full rounded-full bg-gradient-to-r from-brand-500 to-mint" style={{width:v+"%"}}/></div></div>)}</div><p className="text-xs text-slate-400 mt-4">Показатели приведены для демонстрации интерфейса и не являются реальными результатами учащихся.</p></div></>}
+"use client";
+import { PageTitle } from "@/components/UI";
+import { ChildReport, StatsRow } from "@/components/ChildReport";
+import { useApp } from "@/lib/store";
+import { stats } from "@/lib/achievements";
+export default function Analytics() {
+  const { profile, progress } = useApp();
+  const s = stats(progress);
+  return <><PageTitle eyebrow="Мониторинг" title="Аналитика обучения" description={`${profile.avatar} ${profile.name} · ${profile.grade} класс · средний результат ${s.done ? s.avg + "%" : "—"}`} action={<button onClick={() => window.print()} className="no-print rounded-xl bg-white border px-4 py-2.5 font-bold">🖨 Печать отчёта</button>} />
+    <StatsRow progress={progress} goal={profile.weeklyGoal} /><div className="mt-5"><ChildReport progress={progress} /></div></>;
+}
