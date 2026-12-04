@@ -270,7 +270,7 @@ const T={
  kk:{tag:'Баланың болашағына алғашқы қадам!',hi:['Сәлем! Мен Робо-досыңмын! Қай әлемге барамыз?','Мені бас — бірге ойнайық!','Жарайсың! Тағы бір жұлдыз жинайық!','Әр күн — жаңа ашылым!'],
   worlds:['Әріптер әлемі','Сандар әлемі','Сөйлеу әлемі','Логика әлемі','Табиғат әлемі','Шығармашылық әлемі','Құрастыру әлемі','Мектепке қадам'],
   dock:['Жетістіктер','Менің дамуым','Ойын орталығы','Ата-анаға','Тәрбиешіге'],
-  task:'Тапсырма',of:'/',listen:'Тыңдау',ok:['Жарайсың!','Керемет!','Тамаша!','Дұрыс!'],no:'Тағы бір ойланып көр!',next:'Келесі',finish:'Аяқтау',great:'Тамаша жұмыс!',
+  task:'Тапсырма',of:'/',ok:['Жарайсың!','Керемет!','Тамаша!','Дұрыс!'],no:'Тағы бір ойланып көр!',next:'Келесі',finish:'Аяқтау',great:'Тамаша жұмыс!',
   got:'жұлдыз жинадың',again:'Қайталау',toWorlds:'Әлемдерге',done:'Өтті',
   achTitle:'Менің жетістіктерім',achSub:'Әлемдерді аяқтап, медаль жина!',
   devTitle:'Менің дамуым',devSub:'Әр әлемдегі дұрыс жауаптар',stars:'Жұлдыз',answers:'Дұрыс жауап',opened:'Аяқталған әлем',
@@ -282,19 +282,18 @@ const T={
   weak:'Көбірек ойнауды қажет ететін әлем:',reset:'Нәтижені тазарту',sure:'Барлық нәтиже өшеді. Сенімдісіз бе?',yes:'Иә, тазарту',cancel:'Жоқ',
   b:['Алғашқы жұлдыз','10 жұлдыз','Шар шебері'],foot:'Баланың дамуы — үлкен қуаныш! Демо-нұсқа: деректер интернетке жіберілмейді.',
   tasks:{
-   letters:[['Қайсысы «А» әрпінен басталады?',['Алма','Доп','Күн'],0,'🍎'],['«Ә» әрпін тап',['О','Ә','М'],1,'🔤'],['Қай сөзде «Б» дыбысы бар?',['Бала','Ана','Әке'],0,'👦']],
-   math:[['2 + 1 нешеге тең?',['2','3','4'],1,'🧮'],['Қай топта үш жұлдыз бар?',['⭐⭐','⭐⭐⭐','⭐'],1,'⭐'],['Үшбұрыштың неше бұрышы бар?',['2','3','4'],1,'🔺']],
-   speech:[['Суретте кім бейнеленген?',['Мысық','Доп','Үй'],0,'🐱'],['«Үлкен» сөзіне қарама-қарсы сөз?',['Ұзын','Кішкентай','Жарық'],1,'🐘'],['Қайсысы көлік?',['Алма','Автобус','Гүл'],1,'🚌']],
-   logic:[['Қатарды жалғастыр: 🔴 🔵 🔴 ...',['🔴','🔵','🟢'],1,'🧠'],['Қайсысы артық?',['🐶','🐱','🥕'],2,'🔍'],['Күндіз аспанда не көрінеді?',['Ай','Күн','Жұлдыз'],1,'☀️']],
-   nature:[['Қай жануар сүт береді?',['Сиыр','Балық','Торғай'],0,'🐄'],['Өсімдікке не қажет?',['Су','Ойыншық','Доп'],0,'🌱'],['Қыста ауа райы қандай?',['Ыстық','Суық','Құрғақ'],1,'⛄']],
-   creative:[['Қызыл мен сарыны араластырсақ?',['Жасыл','Қызғылт сары','Көк'],1,'🎨'],['Қайсысы дөңгелек?',['⚽','📐','📦'],0,'🖍️'],['Аспан көбіне қандай түсті?',['Көк','Қоңыр','Қара'],0,'🌈']],
-   build:[['Үйдің төбесі көбіне қандай пішін?',['Үшбұрыш','Шеңбер','Сопақ'],0,'🏠'],['Қай зат домалайды?',['Текше','Доп','Кітап'],1,'🧱'],['Бағдаршамда неше түс бар?',['2','3','4'],1,'🚦']],
-   school:[['Сабаққа керек затты таңда',['Қарындаш','Қасық','Доп'],0,'🎒'],['Досың сөйлегенде не істейсің?',['Тыңдаймын','Бөлемін','Айқайлаймын'],0,'🤝'],['Кітапты қалай ұстаймыз?',['Ұқыпты','Лақтырамыз','Бүктейміз'],0,'📚']]
-  }},
- ru:{tag:'Первый шаг к будущему ребёнка!',hi:['Привет! Я твой Робо-друг! В какой мир отправимся?','Нажми на меня — поиграем вместе!','Молодец! Соберём ещё звёздочку!','Каждый день — новое открытие!'],
+   letters:[['Қайсысы «А» әрпінен басталады?',['Алма','Доп','Күн'],0,'🍎'],['«Ә» әрпін тап',['О','Ә','М'],1,'🔤'],['Қай сөзде «Б» дыбысы бар?',['Бала','Ана','Әке'],0,'👦'],['«Мысық» сөзі қай әріптен басталады?',['Н','М','Т'],1,'🐱'],['Қайсысы «Қ» әрпінен басталады?',['Қоян','Түлкі','Аю'],0,'🐰'],['«Күн» сөзінде неше әріп бар?',['2','3','4'],1,'☀️'],['Қайсысы дауысты дыбыс?',['Б','О','Т'],1,'🗣️'],['«Ү» әрпін тап',['У','Ү','Ұ'],1,'🔤'],['«Доп» сөзі қай әріппен аяқталады?',['Д','О','П'],2,'⚽'],['Қайсысы «Ж» әрпінен басталады?',['Жылқы','Сиыр','Қой'],0,'🐴']],
+   math:[['2 + 1 нешеге тең?',['2','3','4'],1,'🧮'],['Қай топта үш жұлдыз бар?',['⭐⭐','⭐⭐⭐','⭐'],1,'⭐'],['Үшбұрыштың неше бұрышы бар?',['2','3','4'],1,'🔺'],['Қайсысы көп: 5 әлде 3?',['5','3','Бірдей'],0,'⚖️'],['4 − 1 нешеге тең?',['2','3','5'],1,'🍏'],['Шаршының неше қабырғасы бар?',['3','4','5'],1,'🟦'],['🍎🍎🍎🍎 Неше алма?',['3','4','5'],1,'🍎'],['5-тен кейін қай сан келеді?',['4','6','7'],1,'🔢'],['Қайсысы дөңгелек?',['⚪','🔺','🟦'],0,'🔵'],['3 + 2 нешеге тең?',['4','5','6'],1,'🧮']],
+   speech:[['Суретте кім бейнеленген?',['Мысық','Доп','Үй'],0,'🐱'],['«Үлкен» сөзіне қарама-қарсы сөз?',['Ұзын','Кішкентай','Жарық'],1,'🐘'],['Қайсысы көлік?',['Алма','Автобус','Гүл'],1,'🚌'],['Сиыр қалай дыбыстайды?',['Мө-ө','Мияу','Ав-ав'],0,'🐄'],['«Ыстық» сөзіне қарама-қарсы сөз?',['Суық','Жылы','Үлкен'],0,'🔥'],['Қайсысы жеміс?',['Сәбіз','Алма','Пияз'],1,'🧺'],['Күшік қалай үреді?',['Ав-ав','Қыр-қыр','Мө-ө'],0,'🐶'],['Қайсысы киім?',['Көйлек','Қасық','Кітап'],0,'👕'],['Құс не істейді?',['Ұшады','Жүзеді','Оқиды'],0,'🐦'],['«Күндіз» сөзіне қарама-қарсы сөз?',['Таңертең','Түнде','Кеше'],1,'🌙']],
+   logic:[['Қатарды жалғастыр: 🔴 🔵 🔴 ...',['🔴','🔵','🟢'],1,'🧠'],['Қайсысы артық?',['🐶','🐱','🥕'],2,'🔍'],['Күндіз аспанда не көрінеді?',['Ай','Күн','Жұлдыз'],1,'☀️'],['Қатарды жалғастыр: 1, 2, 3, ...',['4','5','1'],0,'🔢'],['Қайсысы артық?',['🍎','🍌','🚗'],2,'🔍'],['Қайсысы ең үлкен?',['🐭','🐘','🐱'],1,'📏'],['Қатарды жалғастыр: ⭐ 🌙 ⭐ 🌙 ...',['🌙','⭐','☀️'],1,'✨'],['Қайсысы ұшады?',['🐟','🦋','🐢'],1,'🌤️'],['Қайсысы артық?',['⚽','🏀','📚'],2,'🔍'],['Жаңбыр жауғанда не аламыз?',['Қолшатыр','Шана','Шар'],0,'☔']],
+   nature:[['Қай жануар сүт береді?',['Сиыр','Балық','Торғай'],0,'🐄'],['Өсімдікке не қажет?',['Су','Ойыншық','Доп'],0,'🌱'],['Қыста ауа райы қандай?',['Ыстық','Суық','Құрғақ'],1,'⛄'],['Балық қайда тұрады?',['Суда','Ағашта','Құмда'],0,'🐟'],['Қай жануар орманда тұрады?',['Аю','Сиыр','Мысық'],0,'🌲'],['Көктемде не болады?',['Қар жауады','Гүл ашылады','Жапырақ түседі'],1,'🌷'],['Қай құс түнде ұшады?',['Үкі','Тауық','Торғай'],0,'🦉'],['Күзде жапырақ қандай түсті болады?',['Сары','Көк','Қара'],0,'🍂'],['Қай жануар секіреді?',['Қоян','Балық','Жылан'],0,'🐰'],['Ара не жинайды?',['Бал','Сүт','Нан'],0,'🐝']],
+   creative:[['Қызыл мен сарыны араластырсақ?',['Жасыл','Қызғылт сары','Көк'],1,'🎨'],['Қайсысы дөңгелек?',['⚽','📐','📦'],0,'🖍️'],['Аспан көбіне қандай түсті?',['Көк','Қоңыр','Қара'],0,'🌈'],['Көк пен сарыны араластырсақ?',['Жасыл','Қызыл','Ақ'],0,'🎨'],['Сурет немен саламыз?',['Қарындаш','Қасық','Тарақ'],0,'✏️'],['Қар қандай түсті?',['Ақ','Қызыл','Жасыл'],0,'❄️'],['Қайсысы музыка аспабы?',['Домбыра','Шәйнек','Орындық'],0,'🎵'],['Қызыл мен ақты араластырсақ?',['Қызғылт','Көк','Қара'],0,'🌸'],['Кемпірқосақта неше түс бар?',['5','7','9'],1,'🌈'],['Ермексаздан не жасаймыз?',['Мүсін','Сорпа','Хат'],0,'🧸']],
+   build:[['Үйдің төбесі көбіне қандай пішін?',['Үшбұрыш','Шеңбер','Сопақ'],0,'🏠'],['Қай зат домалайды?',['Текше','Доп','Кітап'],1,'🧱'],['Бағдаршамда неше түс бар?',['2','3','4'],1,'🚦'],['Текшенің неше беті бар?',['4','6','8'],1,'🎲'],['Көліктің неше дөңгелегі бар?',['2','3','4'],2,'🚗'],['Үйді немен саламыз?',['Кірпіш','Қағаз','Су'],0,'🏗️'],['Мұнараны биік қылу үшін не істейміз?',['Текше қосамыз','Текше аламыз','Лақтырамыз'],0,'🏰'],['Велосипедтің неше дөңгелегі бар?',['1','2','4'],1,'🚲'],['Қайсысы үшбұрыш?',['🔺','⚪','🟦'],0,'📐'],['Көпір не үшін керек?',['Өзеннен өту','Ұйықтау','Тамақтану'],0,'🌉']],
+   school:[['Сабаққа керек затты таңда',['Қарындаш','Қасық','Доп'],0,'🎒'],['Досың сөйлегенде не істейсің?',['Тыңдаймын','Бөлемін','Айқайлаймын'],0,'🤝'],['Кітапты қалай ұстаймыз?',['Ұқыпты','Лақтырамыз','Бүктейміз'],0,'📚'],['Мұғалімнен сұрау үшін не істейміз?',['Қол көтереміз','Айқайлаймыз','Жүгіреміз'],0,'🙋'],['Тамақтан бұрын не істейміз?',['Қол жуамыз','Ойнаймыз','Ұйықтаймыз'],0,'🧼'],['Қайсысы сәлемдесу сөзі?',['Сәлеметсіз бе','Сау болыңыз','Рақмет'],0,'👋'],['Көмек алғанда не айтамыз?',['Рақмет','Жоқ','Кет'],0,'💐'],['Таңертең не істейміз?',['Тіс тазалаймыз','Жұлдыз санаймыз','Ай көреміз'],0,'🪥'],['Көшеден қай жерден өтеміз?',['Жаяу жүргінші жолынан','Кез келген жерден','Жүгіріп'],0,'🚸'],['Портфельге не саламыз?',['Дәптер','Жастық','Тәрелке'],0,'🎒']]
+  }}, ru:{tag:'Первый шаг к будущему ребёнка!',hi:['Привет! Я твой Робо-друг! В какой мир отправимся?','Нажми на меня — поиграем вместе!','Молодец! Соберём ещё звёздочку!','Каждый день — новое открытие!'],
   worlds:['Мир букв','Мир чисел','Мир речи','Мир логики','Мир природы','Мир творчества','Мир конструирования','Шаг в школу'],
   dock:['Достижения','Моё развитие','Игровой центр','Родителям','Педагогу'],
-  task:'Задание',of:'/',listen:'Слушать',ok:['Молодец!','Супер!','Отлично!','Верно!'],no:'Попробуй подумать ещё!',next:'Дальше',finish:'Завершить',great:'Отличная работа!',
+  task:'Задание',of:'/',ok:['Молодец!','Супер!','Отлично!','Верно!'],no:'Попробуй подумать ещё!',next:'Дальше',finish:'Завершить',great:'Отличная работа!',
   got:'звёзд собрано',again:'Ещё раз',toWorlds:'К мирам',done:'Пройдено',
   achTitle:'Мои достижения',achSub:'Проходи миры и собирай медали!',
   devTitle:'Моё развитие',devSub:'Правильные ответы в каждом мире',stars:'Звёзды',answers:'Верных ответов',opened:'Пройдено миров',
@@ -306,14 +305,14 @@ const T={
   weak:'Мир, где стоит поиграть ещё:',reset:'Сбросить результаты',sure:'Все результаты будут удалены. Уверены?',yes:'Да, сбросить',cancel:'Нет',
   b:['Первая звезда','10 звёзд','Мастер шариков'],foot:'Развитие ребёнка — большая радость! Демо-версия: данные не отправляются в интернет.',
   tasks:{
-   letters:[['Что начинается на звук «А»?',['Арбуз','Дом','Кот'],0,'🍉'],['Найди букву «М»',['О','М','А'],1,'🔤'],['В каком слове есть звук «Б»?',['Бабочка','Аист','Дом'],0,'🦋']],
-   math:[['Сколько будет 2 + 1?',['2','3','4'],1,'🧮'],['Где три звезды?',['⭐⭐','⭐⭐⭐','⭐'],1,'⭐'],['Сколько углов у треугольника?',['2','3','4'],1,'🔺']],
-   speech:[['Кто изображён?',['Кошка','Мяч','Дом'],0,'🐱'],['Противоположное слову «большой»?',['Длинный','Маленький','Светлый'],1,'🐘'],['Что является транспортом?',['Яблоко','Автобус','Цветок'],1,'🚌']],
-   logic:[['Продолжи ряд: 🔴 🔵 🔴 ...',['🔴','🔵','🟢'],1,'🧠'],['Что лишнее?',['🐶','🐱','🥕'],2,'🔍'],['Что видно на небе днём?',['Луну','Солнце','Звёзды'],1,'☀️']],
-   nature:[['Какое животное даёт молоко?',['Корова','Рыба','Воробей'],0,'🐄'],['Что нужно растению?',['Вода','Игрушка','Мяч'],0,'🌱'],['Какая погода зимой?',['Жаркая','Холодная','Сухая'],1,'⛄']],
-   creative:[['Красный + жёлтый = ?',['Зелёный','Оранжевый','Синий'],1,'🎨'],['Что круглое?',['⚽','📐','📦'],0,'🖍️'],['Какого цвета чаще небо?',['Голубое','Коричневое','Чёрное'],0,'🌈']],
-   build:[['Какой формы чаще крыша дома?',['Треугольник','Круг','Овал'],0,'🏠'],['Что может катиться?',['Кубик','Мяч','Книга'],1,'🧱'],['Сколько цветов у светофора?',['2','3','4'],1,'🚦']],
-   school:[['Что нужно для занятия?',['Карандаш','Ложка','Мяч'],0,'🎒'],['Что делать, когда говорит друг?',['Слушать','Перебивать','Кричать'],0,'🤝'],['Как обращаться с книгой?',['Бережно','Бросать','Мять'],0,'📚']]
+   letters:[['Что начинается на звук «А»?',['Арбуз','Дом','Кот'],0,'🍉'],['Найди букву «М»',['О','М','А'],1,'🔤'],['В каком слове есть звук «Б»?',['Бабочка','Аист','Дом'],0,'🦋'],['С какой буквы начинается «Кот»?',['Т','К','О'],1,'🐱'],['Что начинается на «З»?',['Заяц','Лиса','Волк'],0,'🐰'],['Сколько букв в слове «Дом»?',['2','3','4'],1,'🏠'],['Какая буква гласная?',['Б','О','Т'],1,'🗣️'],['Найди букву «Ж»',['Ж','Х','К'],0,'🔤'],['На какую букву заканчивается «Мяч»?',['М','Я','Ч'],2,'⚽'],['Что начинается на «Л»?',['Лошадь','Корова','Овца'],0,'🐴']],
+   math:[['Сколько будет 2 + 1?',['2','3','4'],1,'🧮'],['Где три звезды?',['⭐⭐','⭐⭐⭐','⭐'],1,'⭐'],['Сколько углов у треугольника?',['2','3','4'],1,'🔺'],['Что больше: 5 или 3?',['5','3','Поровну'],0,'⚖️'],['Сколько будет 4 − 1?',['2','3','5'],1,'🍏'],['Сколько сторон у квадрата?',['3','4','5'],1,'🟦'],['🍎🍎🍎🍎 Сколько яблок?',['3','4','5'],1,'🍎'],['Какое число идёт после 5?',['4','6','7'],1,'🔢'],['Что круглое?',['⚪','🔺','🟦'],0,'🔵'],['Сколько будет 3 + 2?',['4','5','6'],1,'🧮']],
+   speech:[['Кто изображён?',['Кошка','Мяч','Дом'],0,'🐱'],['Противоположное слову «большой»?',['Длинный','Маленький','Светлый'],1,'🐘'],['Что является транспортом?',['Яблоко','Автобус','Цветок'],1,'🚌'],['Как мычит корова?',['Му-у','Мяу','Гав'],0,'🐄'],['Противоположное слову «горячий»?',['Холодный','Тёплый','Большой'],0,'🔥'],['Что из этого фрукт?',['Морковь','Яблоко','Лук'],1,'🧺'],['Как лает собака?',['Гав-гав','Ку-ка-ре-ку','Му-у'],0,'🐶'],['Что из этого одежда?',['Платье','Ложка','Книга'],0,'👕'],['Что делает птица?',['Летает','Плавает','Читает'],0,'🐦'],['Противоположное слову «день»?',['Утро','Ночь','Вчера'],1,'🌙']],
+   logic:[['Продолжи ряд: 🔴 🔵 🔴 ...',['🔴','🔵','🟢'],1,'🧠'],['Что лишнее?',['🐶','🐱','🥕'],2,'🔍'],['Что видно на небе днём?',['Луну','Солнце','Звёзды'],1,'☀️'],['Продолжи ряд: 1, 2, 3, ...',['4','5','1'],0,'🔢'],['Что лишнее?',['🍎','🍌','🚗'],2,'🔍'],['Кто самый большой?',['🐭','🐘','🐱'],1,'📏'],['Продолжи ряд: ⭐ 🌙 ⭐ 🌙 ...',['🌙','⭐','☀️'],1,'✨'],['Кто умеет летать?',['🐟','🦋','🐢'],1,'🌤️'],['Что лишнее?',['⚽','🏀','📚'],2,'🔍'],['Что берём, когда идёт дождь?',['Зонт','Санки','Шарик'],0,'☔']],
+   nature:[['Какое животное даёт молоко?',['Корова','Рыба','Воробей'],0,'🐄'],['Что нужно растению?',['Вода','Игрушка','Мяч'],0,'🌱'],['Какая погода зимой?',['Жаркая','Холодная','Сухая'],1,'⛄'],['Где живёт рыба?',['В воде','На дереве','В песке'],0,'🐟'],['Кто живёт в лесу?',['Медведь','Корова','Кошка'],0,'🌲'],['Что бывает весной?',['Идёт снег','Цветут цветы','Падают листья'],1,'🌷'],['Какая птица летает ночью?',['Сова','Курица','Воробей'],0,'🦉'],['Какого цвета листья осенью?',['Жёлтые','Синие','Чёрные'],0,'🍂'],['Кто прыгает?',['Заяц','Рыба','Змея'],0,'🐰'],['Что собирает пчела?',['Мёд','Молоко','Хлеб'],0,'🐝']],
+   creative:[['Красный + жёлтый = ?',['Зелёный','Оранжевый','Синий'],1,'🎨'],['Что круглое?',['⚽','📐','📦'],0,'🖍️'],['Какого цвета чаще небо?',['Голубое','Коричневое','Чёрное'],0,'🌈'],['Синий + жёлтый = ?',['Зелёный','Красный','Белый'],0,'🎨'],['Чем рисуем?',['Карандашом','Ложкой','Расчёской'],0,'✏️'],['Какого цвета снег?',['Белый','Красный','Зелёный'],0,'❄️'],['Что из этого музыкальный инструмент?',['Домбра','Чайник','Стул'],0,'🎵'],['Красный + белый = ?',['Розовый','Синий','Чёрный'],0,'🌸'],['Сколько цветов у радуги?',['5','7','9'],1,'🌈'],['Что лепим из пластилина?',['Фигурку','Суп','Письмо'],0,'🧸']],
+   build:[['Какой формы чаще крыша дома?',['Треугольник','Круг','Овал'],0,'🏠'],['Что может катиться?',['Кубик','Мяч','Книга'],1,'🧱'],['Сколько цветов у светофора?',['2','3','4'],1,'🚦'],['Сколько граней у кубика?',['4','6','8'],1,'🎲'],['Сколько колёс у машины?',['2','3','4'],2,'🚗'],['Из чего строят дом?',['Из кирпича','Из бумаги','Из воды'],0,'🏗️'],['Как сделать башню выше?',['Добавить кубик','Убрать кубик','Бросить'],0,'🏰'],['Сколько колёс у велосипеда?',['1','2','4'],1,'🚲'],['Что из этого треугольник?',['🔺','⚪','🟦'],0,'📐'],['Зачем нужен мост?',['Перейти реку','Спать','Есть'],0,'🌉']],
+   school:[['Что нужно для занятия?',['Карандаш','Ложка','Мяч'],0,'🎒'],['Что делать, когда говорит друг?',['Слушать','Перебивать','Кричать'],0,'🤝'],['Как обращаться с книгой?',['Бережно','Бросать','Мять'],0,'📚'],['Как задать вопрос учителю?',['Поднять руку','Крикнуть','Убежать'],0,'🙋'],['Что делаем перед едой?',['Моем руки','Играем','Спим'],0,'🧼'],['Какое слово — приветствие?',['Здравствуйте','До свидания','Спасибо'],0,'👋'],['Что говорим, когда нам помогли?',['Спасибо','Нет','Уйди'],0,'💐'],['Что делаем утром?',['Чистим зубы','Считаем звёзды','Смотрим на луну'],0,'🪥'],['Где переходим улицу?',['По пешеходному переходу','Где угодно','Бегом'],0,'🚸'],['Что кладём в портфель?',['Тетрадь','Подушку','Тарелку'],0,'🎒']]
   }}
 };
 const ART={
@@ -338,13 +337,13 @@ try{Object.assign(st,JSON.parse(localStorage.getItem('baladamu')||'{}'))}catch(e
 const save=()=>{try{localStorage.setItem('baladamu',JSON.stringify(st))}catch(e){}};
 const $=s=>document.querySelector(s);
 const t=()=>T[st.lang];
+const N=id=>T.kk.tasks[id].length;
 const other=()=>T[st.lang==='kk'?'ru':'kk'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* sound */
 let ac;
 const tone=(f,d=.15,type='sine',v=.18,delay=0)=>{if(!st.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f,n);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch(e){}};
 const sfx={click:()=>tone(660,.08,'triangle',.12),ok:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.16,i*.08)),no:()=>{tone(300,.18,'sine',.15);tone(240,.25,'sine',.15,.12)},pop:()=>tone(880+Math.random()*400,.09,'square',.08),win:()=>[523,659,784,659,784,1047].forEach((f,i)=>tone(f,.3,'triangle',.16,i*.12))};
-const speak=txt=>{if(!st.sound||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt.replace(/[\u{1F000}-\u{1FFFF}☀-➿]/gu,''));u.lang=st.lang==='kk'?'kk-KZ':'ru-RU';const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith(st.lang))||speechSynthesis.getVoices().find(v=>v.lang.startsWith('ru'));if(v)u.voice=v;u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u)}catch(e){}};
 /* confetti */
 const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],raf=0;
 const fit=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};fit();addEventListener('resize',fit);
@@ -360,7 +359,7 @@ const render=()=>{
  $('#lkk').classList.toggle('on',st.lang==='kk');$('#lru').classList.toggle('on',st.lang==='ru');
  $('#sw').style.display=st.sound?'':'none';
  $('#tagline').textContent=t().tag;say(t().hi[0]);
- $('#worlds').innerHTML=W.map((w,i)=>`<button class="card" data-i="${i}" style="--a:${w.a};--b:${w.b};--c:${w.c};animation-delay:${i*.07}s">${(st.w[w.id]||0)>=3?`<span class="done">★ ${t().done}</span>`:''}<div class="art">${ART[w.id]}</div><h3>${t().worlds[i]}</h3><small>${other().worlds[i]}</small><span class="go"></span></button>`).join('');
+ $('#worlds').innerHTML=W.map((w,i)=>`<button class="card" data-i="${i}" style="--a:${w.a};--b:${w.b};--c:${w.c};animation-delay:${i*.07}s">${(st.w[w.id]||0)>=N(w.id)?`<span class="done">★ ${t().done}</span>`:''}<div class="art">${ART[w.id]}</div><h3>${t().worlds[i]}</h3><small>${other().worlds[i]}</small><span class="go"></span></button>`).join('');
  $('#dock').innerHTML=t().dock.map((d,i)=>`<button class="dk${i===2?' main':''}" data-d="${i}">${DOCKICO[i]}<span>${d}</span></button>`).join('');
  $('#foot').textContent=t().foot;renderStars();
 };
@@ -373,29 +372,30 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 /* quiz */
 let Q={},gen=0;
 const quiz=(i,k=0,right=0)=>{const w=W[i],list=t().tasks[w.id],q=list[k];Q={i,k,right,lock:false};
- open(`<div class="qhead"><span>${esc(t().worlds[i])} · ${t().task} ${k+1}${t().of}${list.length}</span></div><div class="bar"><i style="width:${(k/list.length)*100}%"></i></div><div class="qart">${q[3]}</div><div class="q">${esc(q[0])}</div><div class="ans">${q[1].map((a,j)=>`<button class="an" data-a="${j}">${esc(a)}</button>`).join('')}</div><div class="fb" id="fb"></div><div class="row"><button class="btn soft" data-speak>🔊 ${t().listen}</button></div>`,w);
- speak(q[0]);
+ open(`<div class="qhead"><span>${esc(t().worlds[i])} · ${t().task} ${k+1}${t().of}${list.length}</span></div><div class="bar"><i style="width:${(k/list.length)*100}%"></i></div><div class="qart">${q[3]}</div><div class="q">${esc(q[0])}</div><div class="ans">${q[1].map((a,j)=>`<button class="an" data-a="${j}">${esc(a)}</button>`).join('')}</div><div class="fb" id="fb"></div>`,w);
+ 
 };
 const answer=(btn)=>{if(Q.lock)return;const w=W[Q.i],list=t().tasks[w.id],q=list[Q.k],j=+btn.dataset.a;
- if(j===q[2]){Q.lock=true;btn.classList.add('ok');sfx.ok();const r=btn.getBoundingClientRect();confetti(r.left+r.width/2,r.top,70);st.stars++;st.w[w.id]=Math.max(st.w[w.id]||0,0)+ (Q.firstTry===false?0:1);Q.right++;save();flyStar(btn);const ok=t().ok[Math.random()*4|0];$('#fb').innerHTML=`<span style="color:#2f8a1e">🎉 ${ok}</span>`;speak(ok);box.querySelector('.bar i').style.width=((Q.k+1)/list.length*100)+'%';
+ if(j===q[2]){Q.lock=true;btn.classList.add('ok');sfx.ok();const r=btn.getBoundingClientRect();confetti(r.left+r.width/2,r.top,70);st.stars++;st.w[w.id]=Math.max(st.w[w.id]||0,0)+ (Q.firstTry===false?0:1);Q.right+=Q.firstTry===false?0:1;save();flyStar(btn);const ok=t().ok[Math.random()*4|0];$('#fb').innerHTML=`<span style="color:#2f8a1e">🎉 ${ok}</span>`;box.querySelector('.bar i').style.width=((Q.k+1)/list.length*100)+'%';
   const g0=gen;setTimeout(()=>{if(g0!==gen||!modal.classList.contains('open'))return;Q.k<list.length-1?quiz(Q.i,Q.k+1,Q.right):finish(Q.i)},1400)}
  else{btn.classList.add('no');sfx.no();Q.firstTry=false;$('#fb').innerHTML=`<span style="color:#c04040">💛 ${t().no}</span>`;setTimeout(()=>btn.classList.remove('no'),500)}
 };
 const finish=(i)=>{const w=W[i];sfx.win();confetti(innerWidth/2,innerHeight/3,220);
- open(`<div class="center"><h2 style="margin:0">${t().great}</h2><div class="bigstars">${'<svg viewBox="0 0 100 100"><use href="#star"/></svg>'.repeat(3)}</div><p class="muted">${esc(t().worlds[i])} — 3 ${t().got}</p><div class="row"><button class="btn soft" data-again="${i}">↻ ${t().again}</button><button class="btn" data-close>${t().toWorlds}</button></div></div>`,w);
- speak(t().great);render();
+ open(`<div class="center"><h2 style="margin:0">${t().great}</h2><div class="bigstars">${'<svg viewBox="0 0 100 100"><use href="#star"/></svg>'.repeat(Q.right>=8?3:Q.right>=5?2:1)}</div><p class="muted">${esc(t().worlds[i])} · ${t().answers}: ${Q.right}/${N(W[i].id)}</p><div class="row"><button class="btn soft" data-again="${i}">↻ ${t().again}</button><button class="btn" data-close>${t().toWorlds}</button></div></div>`,w);
+ render();
 };
 /* panels */
-const totalRight=()=>W.reduce((s,w)=>s+Math.min(3,st.w[w.id]||0),0);
-const doneWorlds=()=>W.filter(w=>(st.w[w.id]||0)>=3).length;
+const totalRight=()=>W.reduce((s,w)=>s+Math.min(N(w.id),st.w[w.id]||0),0);
+const TOTAL=W.reduce((s,w)=>s+N(w.id),0);
+const doneWorlds=()=>W.filter(w=>(st.w[w.id]||0)>=N(w.id)).length;
 const panel=(d)=>{const L=t();
  if(d===0){const extra=[[st.stars>=1,'⭐',L.b[0]],[st.stars>=10,'🌟',L.b[1]],[st.best>=8,'🎈',L.b[2]]];
-  open(`<h2>${L.achTitle}</h2><p class="muted">${L.achSub}</p><div class="badges">${W.map((w,i)=>`<div class="badge${(st.w[w.id]||0)>=3?'':' lock'}"><div class="m" style="background:linear-gradient(${w.a},${w.b});box-shadow:0 4px 0 ${w.c},inset 0 3px 0 #fff8">${t().tasks[w.id][0][3]}</div>${L.worlds[i]}</div>`).join('')}${extra.map(e=>`<div class="badge${e[0]?'':' lock'}"><div class="m">${e[1]}</div>${e[2]}</div>`).join('')}</div>`)}
- if(d===1)open(`<h2>${L.devTitle}</h2><p class="muted">${L.devSub}</p><div class="kpis"><div class="kpi"><b>${st.stars}</b><span>${L.stars}</span></div><div class="kpi"><b>${totalRight()}</b><span>${L.answers}</span></div><div class="kpi"><b>${doneWorlds()}/8</b><span>${L.opened}</span></div></div>${W.map((w,i)=>{const v=Math.min(3,st.w[w.id]||0);return `<div class="prow" style="--a:${w.a};--b:${w.b}"><span>${L.worlds[i]}</span><div class="bar"><i style="width:${v/3*100}%"></i></div><b>${v}/3</b></div>`}).join('')}`);
+  open(`<h2>${L.achTitle}</h2><p class="muted">${L.achSub}</p><div class="badges">${W.map((w,i)=>`<div class="badge${(st.w[w.id]||0)>=N(w.id)?'':' lock'}"><div class="m" style="background:linear-gradient(${w.a},${w.b});box-shadow:0 4px 0 ${w.c},inset 0 3px 0 #fff8">${t().tasks[w.id][0][3]}</div>${L.worlds[i]}</div>`).join('')}${extra.map(e=>`<div class="badge${e[0]?'':' lock'}"><div class="m">${e[1]}</div>${e[2]}</div>`).join('')}</div>`)}
+ if(d===1)open(`<h2>${L.devTitle}</h2><p class="muted">${L.devSub}</p><div class="kpis"><div class="kpi"><b>${st.stars}</b><span>${L.stars}</span></div><div class="kpi"><b>${totalRight()}</b><span>${L.answers}</span></div><div class="kpi"><b>${doneWorlds()}/8</b><span>${L.opened}</span></div></div>${W.map((w,i)=>{const n=N(w.id),v=Math.min(n,st.w[w.id]||0);return `<div class="prow" style="--a:${w.a};--b:${w.b}"><span>${L.worlds[i]}</span><div class="bar"><i style="width:${v/n*100}%"></i></div><b>${v}/${n}</b></div>`}).join('')}`);
  if(d===2)gameIntro();
  if(d===3)open(`<h2>${L.parTitle}</h2><p class="muted">${L.parSub}</p><div class="tips">${L.par.map(p=>`<div class="tip"><b>${p[0]}</b>${p[1]}</div>`).join('')}</div><div class="kpis"><div class="kpi"><b>${st.stars}</b><span>${L.stars}</span></div><div class="kpi"><b>${doneWorlds()}/8</b><span>${L.opened}</span></div><div class="kpi"><b>${st.best}</b><span>🎈 ${L.best}</span></div></div>`,{a:'#ffcf4a',b:'#ff9a1f',c:'#d06c00'});
- if(d===4){const weak=W.map((w,i)=>[Math.min(3,st.w[w.id]||0),i]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>L.worlds[x[1]]).join(', ');
-  open(`<h2>${L.teaTitle}</h2><p class="muted">${L.teaSub}</p><div class="kpis"><div class="kpi"><b>${totalRight()}/24</b><span>${L.answers}</span></div><div class="kpi"><b>${doneWorlds()}/8</b><span>${L.opened}</span></div><div class="kpi"><b>${st.stars}</b><span>${L.stars}</span></div></div><p><b>${L.weak}</b> ${weak}</p><div class="tips">${L.tea.map(p=>`<div class="tip" style="background:#eef5ff;box-shadow:0 4px 0 #c4daf5"><b>${p[0]}</b>${p[1]}</div>`).join('')}</div><div class="row" id="rs"><button class="btn soft" data-reset>↺ ${L.reset}</button></div>`)}
+ if(d===4){const weak=W.map((w,i)=>[Math.min(N(w.id),st.w[w.id]||0)/N(w.id),i]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>L.worlds[x[1]]).join(', ');
+  open(`<h2>${L.teaTitle}</h2><p class="muted">${L.teaSub}</p><div class="kpis"><div class="kpi"><b>${totalRight()}/${TOTAL}</b><span>${L.answers}</span></div><div class="kpi"><b>${doneWorlds()}/8</b><span>${L.opened}</span></div><div class="kpi"><b>${st.stars}</b><span>${L.stars}</span></div></div><p><b>${L.weak}</b> ${weak}</p><div class="tips">${L.tea.map(p=>`<div class="tip" style="background:#eef5ff;box-shadow:0 4px 0 #c4daf5"><b>${p[0]}</b>${p[1]}</div>`).join('')}</div><div class="row" id="rs"><button class="btn soft" data-reset>↺ ${L.reset}</button></div>`)}
 };
 /* balloon game */
 let G=null;
@@ -405,18 +405,17 @@ const stopGame=()=>{if(G){clearInterval(G.tick);cancelAnimationFrame(G.raf);G=nu
 const play=()=>{stopGame();const L=t(),useL=Math.random()<.5,pool=useL?(st.lang==='kk'?'АӘБДЕҚМНОС':'АБВГДЕКМОС').split(''):'123456789'.split('');
  G={score:0,time:30,pool,target:pool[Math.random()*pool.length|0],bals:[],last:0};
  box.querySelector('.row').remove();box.querySelector('.muted').outerHTML=`<div class="target"><span>${useL?L.findL:L.find}</span><b id="tg">${G.target}</b><span>${L.score}: <span id="sc">0</span></span><span>⏱ <span id="tm">30</span></span></div>`;
- const sky=$('#sky');sky.innerHTML='';speak((useL?L.findL:L.find)+' '+G.target);
+ const sky=$('#sky');sky.innerHTML='';
  const spawn=()=>{const b=document.createElement('div');b.className='bal';const v=Math.random()<.4?G.target:pool[Math.random()*pool.length|0];b.textContent=v;b.dataset.v=v;b.style.background=['#ff4d4d','#ffc21f','#5ed35a','#2f8ff0','#9a3fe6','#ff7ac0'][Math.random()*6|0];const o={el:b,x:Math.random()*(sky.clientWidth-80),y:sky.clientHeight+10,sp:.8+Math.random()*1.2,ph:Math.random()*6};b.style.left=o.x+'px';sky.append(b);G.bals.push(o)};
  const step=(ts)=>{if(!G)return;if(ts-G.last>650){spawn();G.last=ts}G.bals=G.bals.filter(o=>{o.y-=o.sp;o.ph+=.03;o.el.style.transform=`translate(${Math.sin(o.ph)*10}px,${o.y}px)`;if(o.y<-120){o.el.remove();return false}return true});G.raf=requestAnimationFrame(step)};
  G.raf=requestAnimationFrame(step);
  G.tick=setInterval(()=>{if(!G)return;G.time--;$('#tm').textContent=G.time;if(G.time<=0){const s=G.score;stopGame();if(s>st.best){st.best=s;save()}sfx.win();confetti(innerWidth/2,innerHeight/3,160);$('#sky').innerHTML=`<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:28px;font-weight:900">${L.over}<br>${L.score}: ${s} · ${L.best}: ${st.best}</div>`;box.insertAdjacentHTML('beforeend',`<div class="row"><button class="btn" data-play>↻ ${L.again}</button></div>`)}},1000);
  sky.addEventListener('pointerdown',e=>{const b=e.target.closest('.bal');if(!b||!G||b.classList.contains('popd'))return;
-  if(b.dataset.v===G.target){b.classList.add('popd');sfx.pop();G.score++;$('#sc').textContent=G.score;const r=b.getBoundingClientRect();confetti(r.left+37,r.top+40,24);setTimeout(()=>b.remove(),250);if(G.score%5===0){G.target=pool[Math.random()*pool.length|0];$('#tg').textContent=G.target;speak(G.target)}}
+  if(b.dataset.v===G.target){b.classList.add('popd');sfx.pop();G.score++;$('#sc').textContent=G.score;const r=b.getBoundingClientRect();confetti(r.left+37,r.top+40,24);setTimeout(()=>b.remove(),250);if(G.score%5===0){G.target=pool[Math.random()*pool.length|0];$('#tg').textContent=G.target;}}
   else{sfx.no();b.animate([{transform:b.style.transform+' rotate(0)'},{transform:b.style.transform+' rotate(15deg)'},{transform:b.style.transform+' rotate(-15deg)'},{transform:b.style.transform}],{duration:300})}});
 };
 /* events */
 box.addEventListener('click',e=>{const a=e.target.closest('.an');if(a)return answer(a);
- if(e.target.closest('[data-speak]'))speak(t().tasks[W[Q.i].id][Q.k][0]);
  const ag=e.target.closest('[data-again]');if(ag)quiz(+ag.dataset.again);
  if(e.target.closest('[data-play]')){gameIntro();play()}
  if(e.target.closest('[data-reset]'))$('#rs').innerHTML=`<p style="width:100%;text-align:center;margin:0"><b>${t().sure}</b></p><button class="btn" data-yes style="--a:#ff8a8a;--b:#e05656;--c:#a83030">${t().yes}</button><button class="btn soft" data-close>${t().cancel}</button>`;
@@ -426,11 +425,11 @@ $('#worlds').addEventListener('click',e=>{const c=e.target.closest('.card');if(c
 $('#worlds').addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-6px)`});
 $('#worlds').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
 $('#dock').addEventListener('click',e=>{const d=e.target.closest('.dk');if(d){sfx.click();panel(+d.dataset.d)}});
-$('#lkk').onclick=()=>{st.lang='kk';save();sfx.click();render();speak(t().hi[0])};
-$('#lru').onclick=()=>{st.lang='ru';save();sfx.click();render();speak(t().hi[0])};
+$('#lkk').onclick=()=>{st.lang='kk';save();sfx.click();render()};
+$('#lru').onclick=()=>{st.lang='ru';save();sfx.click();render()};
 $('#snd').onclick=()=>{st.sound=!st.sound;save();render();sfx.click()};
 $('#stc').onclick=()=>{sfx.click();panel(0)};
-const robo=()=>{hiI=(hiI+1)%t().hi.length;say(t().hi[hiI]);speak(t().hi[hiI]);sfx.ok();const r=$('#robot').getBoundingClientRect();confetti(r.left+r.width/2,r.top+40,50);$('#robot').animate([{rotate:'0deg'},{rotate:'-8deg'},{rotate:'8deg'},{rotate:'0deg'}],{duration:500})};
+const robo=()=>{hiI=(hiI+1)%t().hi.length;say(t().hi[hiI]);sfx.ok();const r=$('#robot').getBoundingClientRect();confetti(r.left+r.width/2,r.top+40,50);$('#robot').animate([{rotate:'0deg'},{rotate:'-8deg'},{rotate:'8deg'},{rotate:'0deg'}],{duration:500})};
 $('#robot').addEventListener('click',robo);$('#robot').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();robo()}});
 const eyes=$('#eyes');addEventListener('pointermove',e=>{const r=$('#robot').getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.4),m=Math.hypot(dx,dy)||1;eyes.setAttribute('transform',`translate(${dx/m*8} ${dy/m*6})`)});
 render();
