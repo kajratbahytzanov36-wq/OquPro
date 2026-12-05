@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Mic, MicOff, Send, Volume2, VolumeX, Trash2, Box, BookMarked, Bot, Info, Square, Upload } from 'lucide-react';
+import { Mic, MicOff, Send, Trash2, Box, BookMarked, Bot, Info, Upload } from 'lucide-react';
 import { AbaiAvatar } from '../components/abai/AbaiAvatar';
 import { avatarState, setModelFile, subscribeAvatar } from '../components/abai/avatarStore';
 import { askAbai, health, type ChatMessage } from '../lib/api';
-import { listen, speak, stopSpeaking, sttSupported, onSpeakingChange, type Listening } from '../lib/speech';
+import { listen, speak, stopSpeaking, sttSupported, type Listening } from '../lib/speech';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { GradePicker, Modal } from '../components/ui';
@@ -33,8 +33,6 @@ export default function Chat() {
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [listening, setListening] = useState(false);
-  const [voiceOn, setVoiceOn] = useState(true);
-  const [speaking, setSpeaking] = useState(false);
   const [status, setStatus] = useState<{ ai: boolean; ok: boolean } | null>(null);
   const [modelOpen, setModelOpen] = useState(false);
   const [modelName, setModelName] = useState(avatarState.modelName);
@@ -43,7 +41,6 @@ export default function Chat() {
   const autoSent = useRef(false);
 
   useEffect(() => { health().then(setStatus); }, []);
-  useEffect(() => onSpeakingChange(setSpeaking), []);
   useEffect(() => subscribeAvatar(() => setModelName(avatarState.modelName)), []);
   useEffect(() => { session.setItem(STORE_KEY, JSON.stringify(msgs.slice(-40))); endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, [msgs, busy]);
   useEffect(() => () => { stopSpeaking(); rec.current?.stop(); }, []);
@@ -62,7 +59,7 @@ export default function Chat() {
     const reply = await askAbai(history, grade);
     setMsgs((m) => [...m, { role: 'assistant', content: reply.answer, quotes: reply.quotes, follow: reply.follow_up, source: reply.source }]);
     setBusy(false);
-    if (voiceOn) speak(reply.answer);
+    speak(reply.answer); // дыбыссыз: тек ерін анимациясы
     award(2, (s) => { s.chats += 1; });
   }
 
@@ -109,10 +106,6 @@ export default function Chat() {
             <GradePicker value={grade} onChange={changeGrade} />
           </div>
           <div className="flex gap-2">
-            <button onClick={() => { setVoiceOn(!voiceOn); if (voiceOn) stopSpeaking(); }} className="btn-ghost !px-3" title="Дауыспен жауап">
-              {voiceOn ? <Volume2 className="h-4 w-4 text-gold" /> : <VolumeX className="h-4 w-4" />}
-            </button>
-            {speaking && <button onClick={stopSpeaking} className="btn-ghost !px-3" title="Тоқтату"><Square className="h-4 w-4" /></button>}
             <button onClick={() => { setMsgs([]); stopSpeaking(); }} className="btn-ghost !px-3" title="Тазалау"><Trash2 className="h-4 w-4" /></button>
           </div>
         </div>
@@ -153,7 +146,6 @@ export default function Chat() {
                           <Info className="h-3 w-3" /> {m.source === 'ai' ? 'AI түсіндірмесі' : 'Түсіндірме (білім қоры)'}
                         </div>
                         <p className="whitespace-pre-line leading-relaxed text-ivory/90">{m.content}</p>
-                        <button onClick={() => speak(m.content)} className="mt-2 inline-flex items-center gap-1 text-xs text-gold hover:underline"><Volume2 className="h-3.5 w-3.5" /> Тыңдау</button>
                       </div>
                       {m.quotes?.map((q) => (
                         <div key={q.id} className="quote-box text-[15px]">

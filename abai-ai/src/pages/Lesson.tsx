@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Target, BookOpen, Lightbulb, ListOrdered, Puzzle, ClipboardCheck, PenTool, Award, Volume2, MessageCircle, CheckCircle2 } from 'lucide-react';
+import { Target, BookOpen, Lightbulb, ListOrdered, Puzzle, ClipboardCheck, PenTool, Award, MessageCircle, CheckCircle2 } from 'lucide-react';
 import { PageHeader, Empty } from '../components/ui';
 import { findLesson, lessonsByGrade } from '../data/curriculum';
 import { QuestionView } from '../components/test/QuestionView';
 import { TestRunner } from '../components/test/TestRunner';
 import { gradeQuestion } from '../lib/grading';
 import type { Answer } from '../lib/types';
-import { speak } from '../lib/speech';
 import { useAuth } from '../context/AuthContext';
 import { useWorkSubmit } from '../hooks/useWorkSubmit';
 import { FeedbackView } from '../components/FeedbackView';
@@ -77,13 +76,13 @@ function Lesson({ id }: { id: string }) {
           )}
           {step === 'theory' && (
             <div className="card p-6">
-              <div className="mb-4 flex items-center justify-between gap-2"><h2 className="h-display text-2xl">Теориялық материал</h2><button onClick={() => speak(l.theory)} className="btn-ghost !py-1.5"><Volume2 className="h-4 w-4 text-gold" /></button></div>
+              <div className="mb-4 flex items-center justify-between gap-2"><h2 className="h-display text-2xl">Теориялық материал</h2></div>
               <p className="text-lg leading-relaxed text-ivory/85">{l.theory}</p>
             </div>
           )}
           {step === 'explain' && (
             <div className="card p-6">
-              <div className="mb-4 flex items-center justify-between gap-2"><h2 className="h-display text-2xl">Түсіндірме</h2><button onClick={() => speak(l.explanation)} className="btn-ghost !py-1.5"><Volume2 className="h-4 w-4 text-gold" /></button></div>
+              <div className="mb-4 flex items-center justify-between gap-2"><h2 className="h-display text-2xl">Түсіндірме</h2></div>
               <p className="text-lg leading-relaxed text-ivory/85">{l.explanation}</p>
             </div>
           )}

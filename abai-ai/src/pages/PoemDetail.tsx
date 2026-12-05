@@ -1,11 +1,9 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Volume2, Microscope, MessageCircle, Sparkles } from 'lucide-react';
+import { Microscope, MessageCircle, Sparkles } from 'lucide-react';
 import { PageHeader } from '../components/ui';
 import { poems } from '../data/poems';
 import { QuoteBlock, AiNote } from '../components/QuoteBlock';
-import { quoteById } from '../lib/corpus';
-import { speak } from '../lib/speech';
 import { useAuth } from '../context/AuthContext';
 
 export default function PoemDetail() {
@@ -19,13 +17,11 @@ export default function PoemDetail() {
   }, [p?.id, Boolean(stats)]);
 
   if (!p) return <div className="container-x py-20 text-center">Өлең табылмады. <Link to="/olender" className="text-gold">Тізімге қайту</Link></div>;
-  const text = p.quoteIds.map((q) => quoteById(q)?.text).filter(Boolean).join('\n\n');
 
   return (
     <>
       <PageHeader title={p.title} subtitle={`${p.genre}${p.year ? ` · ${p.year}` : ''} · Тақырыбы: ${p.theme}`} crumbs={[{ to: '/olender', label: 'Өлеңдер' }, { label: p.title }]}>
         <div className="flex flex-wrap gap-2">
-          <button onClick={() => speak(text)} className="btn-ghost"><Volume2 className="h-4 w-4 text-gold" /> Мәнерлеп оқу</button>
           <Link to={`/olen-taldau?poem=${p.id}`} className="btn-gold"><Microscope className="h-4 w-4" /> Талдау құралы</Link>
         </div>
       </PageHeader>

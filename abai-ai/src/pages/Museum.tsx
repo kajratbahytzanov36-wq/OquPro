@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Landmark, ChevronLeft, ChevronRight, Volume2, Lightbulb } from 'lucide-react';
+import { Landmark, ChevronLeft, ChevronRight, Lightbulb } from 'lucide-react';
 import { PageHeader, DynIcon, Tabs } from '../components/ui';
 import { exhibits, halls } from '../data/museum';
-import { speak } from '../lib/speech';
 import { useAuth } from '../context/AuthContext';
 
 export default function Museum() {
@@ -49,7 +48,6 @@ export default function Museum() {
               <p className="text-sm text-ivory/80"><b className="text-gold-light">Қызық дерек:</b> {ex.fact}</p>
             </div>
             <div className="mt-auto flex gap-2 pt-6">
-              <button onClick={() => speak(`${ex.title}. ${ex.text}`)} className="btn-ghost"><Volume2 className="h-4 w-4 text-gold" /> Аудиогид</button>
               <div className="flex-1" />
               <button disabled={idx === 0} onClick={() => setIdx(idx - 1)} className="btn-ghost !px-3" aria-label="Алдыңғы"><ChevronLeft className="h-5 w-5" /></button>
               <button disabled={idx >= list.length - 1} onClick={() => setIdx(idx + 1)} className="btn-gold !px-3" aria-label="Келесі"><ChevronRight className="h-5 w-5" /></button>
