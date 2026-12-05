@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { BookOpenText, Volume2 } from 'lucide-react';
+import { BookOpenText } from 'lucide-react';
 import { PageHeader } from '../components/ui';
 import { readingTexts } from '../data/texts';
 import { TestRunner } from '../components/test/TestRunner';
-import { speak } from '../lib/speech';
 
 export default function TextWork() {
   const [id, setId] = useState(readingTexts[0].id);
@@ -25,8 +24,7 @@ export default function TextWork() {
             <article className="card p-6">
               <div className="flex items-center justify-between gap-2">
                 <span className="chip">{t.genre}</span>
-                <button onClick={() => speak(t.text)} className="btn-ghost !py-1.5 text-xs"><Volume2 className="h-4 w-4 text-gold" /> Тыңдау</button>
-              </div>
+                </div>
               <h2 className="h-display mt-3 text-2xl">{t.title}</h2>
               <div className="prose-abai mt-4 font-serif text-[17px]">{t.text.split('\n\n').map((p, i) => <p key={i}>{p}</p>)}</div>
             </article>

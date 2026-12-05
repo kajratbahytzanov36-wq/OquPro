@@ -2,13 +2,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import {
-  MessageCircle, ScrollText, Feather, Languages, ClipboardCheck, Library, LayoutGrid, Presentation, Volume2, ArrowRight,
+  MessageCircle, ScrollText, Feather, Languages, ClipboardCheck, Library, LayoutGrid, Presentation, ArrowRight,
   Sparkles, Mic, GraduationCap, Quote as QuoteIcon, Send,
 } from 'lucide-react';
 import { AbaiAvatar } from '../components/abai/AbaiAvatar';
 import { OrnamentCorner, OrnamentDivider } from '../components/ui/Ornament';
 import { Section } from '../components/ui';
-import { speak, stopSpeaking } from '../lib/speech';
 import { quotes } from '../lib/corpus';
 import { useAuth } from '../context/AuthContext';
 
@@ -21,7 +20,6 @@ const SECTIONS = [
   { to: '/synyp', icon: GraduationCap, title: '5–11 сынып', text: 'Әр сыныпқа арналған жүйелі сабақтар мен тапсырмалар.' },
 ];
 
-const GREETING = 'Ассалаумағалейкум, қарағым! Мен – Абаймын. Ғылым мен білім, адамгершілік пен еңбек туралы сұрағың болса, қымсынба, сұра.';
 
 export default function Home() {
   const { user } = useAuth();
@@ -70,9 +68,6 @@ export default function Home() {
                   <p className="font-serif text-lg font-semibold">Абай Құнанбайұлы</p>
                   <p className="text-xs text-ivory/60">1845–1904 · ақын, ойшыл, ағартушы</p>
                 </div>
-                <button onClick={() => { stopSpeaking(); speak(GREETING); }} className="btn-ghost !bg-navy-900/70 !py-2 text-xs">
-                  <Volume2 className="h-4 w-4 text-gold" /> Сәлемдесу
-                </button>
               </div>
             </div>
           </motion.div>

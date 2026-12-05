@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react';
-import { BookMarked, Search, Volume2 } from 'lucide-react';
+import { BookMarked, Search } from 'lucide-react';
 import { PageHeader } from '../components/ui';
 import { terms } from '../data/terms';
-import { speak } from '../lib/speech';
 import { useAuth } from '../context/AuthContext';
 
 const CATS = ['Барлығы', 'Көркемдегіш құрал', 'Өлең құрылысы', 'Жанр', 'Шығарма құрылымы', 'Тіл білімі'] as const;
@@ -47,8 +46,7 @@ export default function Dictionary() {
                   </summary>
                   <p className="mt-3 text-sm text-ivory/80">{t.definition}</p>
                   {t.example && <p className="mt-2 rounded-lg bg-gold/5 px-3 py-2 font-serif text-sm italic text-gold-light">Мысал: {t.example}</p>}
-                  <button onClick={() => speak(`${t.term}. ${t.definition}`)} className="mt-2 inline-flex items-center gap-1 text-xs text-gold"><Volume2 className="h-3.5 w-3.5" /> Тыңдау</button>
-                </details>
+                  </details>
               ))}
             </div>
           </div>

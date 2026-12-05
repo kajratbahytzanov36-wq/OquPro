@@ -1,6 +1,6 @@
 /**
- * Дауыс модулі: Text-to-Speech + ерін синхрондауы, Speech-to-Text.
- *  TTS: алдымен сервердегі /api/tts (сыртқы провайдер), болмаса браузердің speechSynthesis.
+ * Дауыс модулі: дыбыссыз ерін анимациясы және Speech-to-Text (микрофон).
+ *  Дыбыс (TTS) өшірілген — Абай жауапты мәтінмен береді, 3D бейне ернін қозғайды.
  *  STT: браузердің SpeechRecognition (kk-KZ), болмаса MediaRecorder → /api/stt.
  * `lipSync.value` (0..1) — аватардың ауыз ашылуы, оны 3D сахна әр кадр сайын оқиды.
  */
@@ -19,33 +19,11 @@ function setSpeaking(v: boolean) {
   listeners.forEach((l) => l(v));
 }
 
-let serverTts: boolean | null = null;
-// Сервердегі TTS бапталғанын алдын ала тексеру
-if (import.meta.env.VITE_STATIC) serverTts = false;
-else if (typeof window !== 'undefined') {
-  fetch('/api/health').then((r) => r.json()).then((h) => { serverTts = Boolean(h.tts); }).catch(() => { serverTts = false; });
-}
-let audioEl: HTMLAudioElement | null = null;
-let audioCtx: AudioContext | null = null;
-let rafId = 0;
 let procTimer = 0;
 
 const VOWELS = 'аәоөұүыіеэиуюяё';
 
-function pickVoice(): SpeechSynthesisVoice | null {
-  const voices = window.speechSynthesis?.getVoices() || [];
-  const by = (p: string) => voices.filter((v) => v.lang.toLowerCase().startsWith(p));
-  const kk = by('kk');
-  if (kk.length) return kk[0];
-  const ru = by('ru');
-  const male = ru.find((v) => /male|dmitr|pavel|yuri|maxim|муж/i.test(v.name) && !/female/i.test(v.name));
-  return male || ru[0] || by('tr')[0] || voices[0] || null;
-}
-
 export function stopSpeaking() {
-  window.speechSynthesis?.cancel();
-  if (audioEl) { audioEl.pause(); audioEl = null; }
-  cancelAnimationFrame(rafId);
   clearInterval(procTimer);
   setSpeaking(false);
 }
@@ -54,85 +32,26 @@ function cleanForSpeech(text: string) {
   return text.replace(/[*_#>`«»"]/g, '').replace(/\n+/g, '. ').replace(/\s+/g, ' ').trim();
 }
 
-async function speakViaServer(text: string): Promise<boolean> {
-  if (serverTts === false) return false;
-  try {
-    const res = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
-    if (!res.ok) { serverTts = false; return false; }
-    serverTts = true;
-    const url = URL.createObjectURL(await res.blob());
-    audioEl = new Audio(url);
-    audioCtx = audioCtx || new AudioContext();
-    const src = audioCtx.createMediaElementSource(audioEl);
-    const analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 512;
-    src.connect(analyser);
-    analyser.connect(audioCtx.destination);
-    const data = new Uint8Array(analyser.fftSize);
-    const tick = () => {
-      analyser.getByteTimeDomainData(data);
-      let sum = 0;
-      for (let i = 0; i < data.length; i++) { const v = (data[i] - 128) / 128; sum += v * v; }
-      const rms = Math.sqrt(sum / data.length);
-      lipSync.value = Math.min(1, rms * 5.5);
-      rafId = requestAnimationFrame(tick);
-    };
-    audioEl.onplay = () => { setSpeaking(true); tick(); };
-    audioEl.onended = () => { cancelAnimationFrame(rafId); setSpeaking(false); URL.revokeObjectURL(url); };
-    await audioEl.play();
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function speakViaBrowser(text: string) {
-  const synth = window.speechSynthesis;
-  if (!synth) return;
-  const u = new SpeechSynthesisUtterance(text);
-  const voice = pickVoice();
-  if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'kk-KZ';
-  u.rate = 0.92;
-  u.pitch = 0.8;
-  // Сөз шекарасы бойынша фонемалық (дауысты/дауыссыз) ерін қозғалысы
-  let word = '';
-  let wordStart = 0;
-  u.onboundary = (e) => {
-    const rest = text.slice(e.charIndex);
-    word = (rest.match(/^[\p{L}-]+/u) || [''])[0].toLowerCase();
-    wordStart = performance.now();
-  };
-  u.onstart = () => {
-    setSpeaking(true);
-    clearInterval(procTimer);
-    procTimer = window.setInterval(() => {
-      const t = performance.now() - wordStart;
-      const idx = Math.floor(t / 75);
-      if (word && idx < word.length) {
-        const ch = word[idx];
-        const open = VOWELS.includes(ch) ? ('аәоө'.includes(ch) ? 0.95 : 0.7) : 'мбп'.includes(ch) ? 0.02 : 0.28;
-        lipSync.value += (open - lipSync.value) * 0.6;
-      } else {
-        // Шекара оқиғасы болмаса — табиғи ырғақты процедуралық қозғалыс
-        const p = performance.now() / 1000;
-        const target = word ? 0.05 : 0.35 + 0.35 * Math.abs(Math.sin(p * 9.3) * Math.sin(p * 3.7));
-        lipSync.value += (target - lipSync.value) * 0.4;
-      }
-    }, 40);
-  };
-  u.onend = u.onerror = () => { clearInterval(procTimer); setSpeaking(false); };
-  synth.speak(u);
-}
-
 export async function speak(text: string) {
+  // Дыбыс өшірілген: Абай дыбыссыз «сөйлейді» — тек ерін анимациясы, мәтін ұзындығына қарай
   stopSpeaking();
   const clean = cleanForSpeech(text);
   if (!clean) return;
-  if (await speakViaServer(clean)) return;
-  speakViaBrowser(clean);
+  const words = clean.split(/\s+/);
+  const msPerWord = 260;
+  const started = performance.now();
+  const total = Math.min(words.length * msPerWord, 14000);
+  setSpeaking(true);
+  procTimer = window.setInterval(() => {
+    const t = performance.now() - started;
+    if (t >= total) { clearInterval(procTimer); setSpeaking(false); return; }
+    const word = words[Math.floor(t / msPerWord)] || '';
+    const ch = word[Math.floor((t % msPerWord) / Math.max(1, msPerWord / Math.max(1, word.length)))] || '';
+    const open = VOWELS.includes(ch.toLowerCase()) ? 0.75 : 0.15;
+    lipSync.value += (open - lipSync.value) * 0.5;
+  }, 40);
 }
 
-export const ttsSupported = () => typeof window !== 'undefined' && ('speechSynthesis' in window);
 
 // ───── Speech-to-Text ─────
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

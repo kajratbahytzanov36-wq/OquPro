@@ -1,10 +1,9 @@
 import { useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, MessageCircle, Volume2, HelpCircle, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MessageCircle, HelpCircle, AlertTriangle } from 'lucide-react';
 import { PageHeader } from '../components/ui';
 import { qaraSozder } from '../data/qaraSozder';
 import { QuoteBlock, AiNote } from '../components/QuoteBlock';
-import { speak } from '../lib/speech';
 import { useAuth } from '../context/AuthContext';
 
 export default function QaraSozDetail() {
@@ -25,7 +24,6 @@ export default function QaraSozDetail() {
     <>
       <PageHeader title={`${s.n}-қара сөз: ${s.title}`} crumbs={[{ to: '/qara-sozder', label: 'Қара сөздер' }, { label: `${s.n}-сөз` }]}>
         <div className="flex gap-2">
-          <button onClick={() => speak(s.summary)} className="btn-ghost"><Volume2 className="h-4 w-4 text-gold" /> Тыңдау</button>
           <Link to={`/suhbat?q=${encodeURIComponent(`${s.n}-қара сөзіңізді түсіндіріп беріңізші`)}`} className="btn-gold"><MessageCircle className="h-4 w-4" /> Абайдан сұрау</Link>
         </div>
       </PageHeader>

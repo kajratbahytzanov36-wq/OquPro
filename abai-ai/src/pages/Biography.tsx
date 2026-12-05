@@ -1,18 +1,14 @@
 import { motion } from 'framer-motion';
-import { User, Volume2 } from 'lucide-react';
+import { User } from 'lucide-react';
 import { PageHeader, Section } from '../components/ui';
 import { timeline, family } from '../data/biography';
-import { facts } from '../lib/corpus';
-import { speak } from '../lib/speech';
 import { Link } from 'react-router-dom';
 import portrait from '../lib/portrait';
 
 export default function Biography() {
   return (
     <>
-      <PageHeader icon={User} title="Абайдың өмірбаяны" subtitle="Ибраһим Құнанбайұлы (1845–1904) — ақын, ойшыл, ағартушы, композитор, аудармашы." crumbs={[{ label: 'Өмірбаяны' }]}>
-        <button onClick={() => speak(facts.filter((f) => f.topic === 'өмірбаян').map((f) => f.text).join(' '))} className="btn-gold"><Volume2 className="h-4 w-4" /> Абайдың өзі айтып берсін</button>
-      </PageHeader>
+      <PageHeader icon={User} title="Абайдың өмірбаяны" subtitle="Ибраһим Құнанбайұлы (1845–1904) — ақын, ойшыл, ағартушы, композитор, аудармашы." crumbs={[{ label: 'Өмірбаяны' }]} />
       <div className="container-x grid gap-8 py-10 lg:grid-cols-[360px_1fr]">
         <aside className="space-y-4">
           <div className="card overflow-hidden">
